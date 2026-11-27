@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 由 tool/gen_widget_strings.py 產生，請改 tool/i18n/widget_strings.json -->
+<resources>
+    <string name="widget_gather_name">Próximo encontro</string>
+    <string name="widget_gather_desc">Horário, local e contagem regressiva do próximo encontro. O local fica oculto com o celular bloqueado.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 由 tool/gen_widget_strings.py 產生，請改 tool/i18n/widget_strings.json -->
+<resources>
+    <string name="widget_gather_name">下一个集合</string>
+    <string name="widget_gather_desc">下一个集合的时间、地点与倒数；锁定时会遮住地点。</string>
+</resources>

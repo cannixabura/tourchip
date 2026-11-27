@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 由 tool/gen_widget_strings.py 產生，請改 tool/i18n/widget_strings.json -->
+<resources>
+    <string name="widget_gather_name">Next meeting</string>
+    <string name="widget_gather_desc">Time, place and countdown for your next meeting. The place is hidden while your phone is locked.</string>
+</resources>

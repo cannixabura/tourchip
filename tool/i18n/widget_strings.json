@@ -1,0 +1,20 @@
+{
+  "zh-Hant": ["下一個集合", "下一個集合的時間、地點與倒數；鎖住時會遮住地點。"],
+  "zh-Hans": ["下一个集合", "下一个集合的时间、地点与倒数；锁定时会遮住地点。"],
+  "en": ["Next meeting", "Time, place and countdown for your next meeting. The place is hidden while your phone is locked."],
+  "ja": ["次の集合", "次の集合の時間・場所・カウントダウン。ロック中は場所を隠します。"],
+  "ko": ["다음 집합", "다음 집합 시간, 장소, 카운트다운. 잠금 상태에서는 장소를 가립니다."],
+  "ms": ["Berkumpul seterusnya", "Masa, tempat dan kiraan detik untuk berkumpul seterusnya. Tempat disembunyikan semasa telefon dikunci."],
+  "id": ["Kumpul berikutnya", "Waktu, tempat, dan hitung mundur kumpul berikutnya. Tempat disembunyikan saat ponsel terkunci."],
+  "vi": ["Lần tập trung tới", "Giờ, địa điểm và đếm ngược lần tập trung tới. Địa điểm được ẩn khi điện thoại khóa."],
+  "th": ["รวมตัวครั้งถัดไป", "เวลา สถานที่ และนับถอยหลังการรวมตัวครั้งถัดไป ซ่อนสถานที่ขณะล็อกหน้าจอ"],
+  "pt": ["Próximo encontro", "Horário, local e contagem regressiva do próximo encontro. O local fica oculto com o celular bloqueado."],
+  "es": ["Próxima reunión", "Hora, lugar y cuenta atrás de la próxima reunión. El lugar se oculta con el teléfono bloqueado."],
+  "hi": ["अगली बार इकट्ठा", "अगली बार इकट्ठा होने का समय, जगह और उलटी गिनती। फ़ोन लॉक होने पर जगह छिपी रहती है।"],
+  "fr": ["Prochain rassemblement", "Heure, lieu et compte à rebours du prochain rassemblement. Le lieu est masqué quand le téléphone est verrouillé."],
+  "de": ["Nächstes Treffen", "Uhrzeit, Ort und Countdown für das nächste Treffen. Der Ort ist bei gesperrtem Handy verborgen."],
+  "it": ["Prossimo ritrovo", "Ora, luogo e conto alla rovescia del prossimo ritrovo. Il luogo è nascosto quando il telefono è bloccato."],
+  "cs": ["Další sraz", "Čas, místo a odpočet dalšího srazu. Při zamčeném telefonu je místo skryté."],
+  "pl": ["Następna zbiórka", "Godzina, miejsce i odliczanie do następnej zbiórki. Miejsce jest ukryte, gdy telefon jest zablokowany."],
+  "uk": ["Наступний збір", "Час, місце й відлік до наступного збору. Коли телефон заблоковано, місце приховано."]
+}

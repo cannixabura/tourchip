@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 由 tool/gen_widget_strings.py 產生，請改 tool/i18n/widget_strings.json -->
+<resources>
+    <string name="widget_gather_name">次の集合</string>
+    <string name="widget_gather_desc">次の集合の時間・場所・カウントダウン。ロック中は場所を隠します。</string>
+</resources>

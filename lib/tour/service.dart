@@ -17,6 +17,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../l10n.dart';
 import 'cast.dart';
 import 'live_countdown.dart';
+import 'tour_widget.dart';
 import 'model.dart';
 import 'profile.dart';
 
@@ -148,6 +149,7 @@ class TourService {
     }
     _syncLoc(after);
     LiveCountdown.sync(after);
+    TourWidget.sync(after);
     TourCast.sync(after);
     _schedulePoll();
   }

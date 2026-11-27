@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 由 tool/gen_widget_strings.py 產生，請改 tool/i18n/widget_strings.json -->
+<resources>
+    <string name="widget_gather_name">अगली बार इकट्ठा</string>
+    <string name="widget_gather_desc">अगली बार इकट्ठा होने का समय, जगह और उलटी गिनती। फ़ोन लॉक होने पर जगह छिपी रहती है।</string>
+</resources>

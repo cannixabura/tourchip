@@ -10,6 +10,7 @@ import '../tour/model.dart';
 import '../tour/nav.dart';
 import '../tour/profile.dart';
 import '../tour/service.dart';
+import '../tour/tour_widget.dart';
 import '../ui/avatar.dart';
 import '../ui/night.dart';
 import 'join.dart';
@@ -353,6 +354,7 @@ Future<void> pickLanguage(BuildContext context) {
         onTap: () async {
           Navigator.pop(ctx);
           await setLang(value);
+          TourWidget.resync(TourService.current.value); // 小工具的文字跟著換
           TourService.refresh(); // 讓伺服器記下新的語言（推播、錯誤訊息）
         },
         child: Padding(

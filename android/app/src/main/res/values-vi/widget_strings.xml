@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 由 tool/gen_widget_strings.py 產生，請改 tool/i18n/widget_strings.json -->
+<resources>
+    <string name="widget_gather_name">Lần tập trung tới</string>
+    <string name="widget_gather_desc">Giờ, địa điểm và đếm ngược lần tập trung tới. Địa điểm được ẩn khi điện thoại khóa.</string>
+</resources>

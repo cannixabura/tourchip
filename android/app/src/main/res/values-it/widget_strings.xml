@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 由 tool/gen_widget_strings.py 產生，請改 tool/i18n/widget_strings.json -->
+<resources>
+    <string name="widget_gather_name">Prossimo ritrovo</string>
+    <string name="widget_gather_desc">Ora, luogo e conto alla rovescia del prossimo ritrovo. Il luogo è nascosto quando il telefono è bloccato.</string>
+</resources>

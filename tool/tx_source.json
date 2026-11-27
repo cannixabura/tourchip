@@ -3472,6 +3472,42 @@
 "en": "Your voucher is ready to share."
 },
 {
+"zh": "掃描領隊的 QR code 入團",
+"en": "Scan your leader's QR code to join"
+},
+{
+"zh": "{time} 集合",
+"en": "Gather at {time}"
+},
+{
+"zh": "已收到",
+"en": "Got it"
+},
+{
+"zh": "還沒按收到",
+"en": "Not confirmed yet"
+},
+{
+"zh": "收到 {g.acked}/{total}",
+"en": "Got it {g.acked}/{total}"
+},
+{
+"zh": "已到 {g.arrived}",
+"en": "Arrived {g.arrived}"
+},
+{
+"zh": "晚到 {g.callLate}",
+"en": "Late {g.callLate}"
+},
+{
+"zh": "{g.help} 人需要幫忙",
+"en": "{g.help} need help"
+},
+{
+"zh": "{g.far.length} 人離隊伍太遠",
+"en": "{g.far.length} too far from the group"
+},
+{
 "zh": "晴",
 "en": "Clear"
 },

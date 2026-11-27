@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 由 tool/gen_widget_strings.py 產生，請改 tool/i18n/widget_strings.json -->
+<resources>
+    <string name="widget_gather_name">Prochain rassemblement</string>
+    <string name="widget_gather_desc">Heure, lieu et compte à rebours du prochain rassemblement. Le lieu est masqué quand le téléphone est verrouillé.</string>
+</resources>

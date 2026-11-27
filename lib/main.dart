@@ -11,6 +11,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:home_widget/home_widget.dart';
 
 import 'aiya/aiya_spots.dart';
 import 'aiya/aiya_store.dart';
@@ -22,6 +23,8 @@ import 'screens/home_screen.dart';
 import 'screens/intro_screen.dart';
 import 'screens/join.dart';
 import 'screens/memory_card.dart';
+import 'screens/roll_call_screen.dart';
+import 'screens/itinerary_screen.dart';
 import 'screens/social.dart';
 import 'screens/thanks.dart';
 import 'screens/together_screen.dart';
@@ -29,6 +32,7 @@ import 'tour/cast.dart';
 import 'tour/install_link.dart';
 import 'tour/profile.dart';
 import 'tour/service.dart';
+import 'tour/tour_widget.dart';
 import 'tour/zones.dart';
 import 'ui/night.dart';
 
@@ -103,6 +107,7 @@ class RootGate extends StatefulWidget {
 
 class _RootGateState extends State<RootGate> with WidgetsBindingObserver {
   StreamSubscription<Uri>? _linkSub;
+  StreamSubscription<Uri?>? _widgetSub;
   bool _overlayOpen = false;
   bool _introDone = false; // 每次打開 App 都先看導覽（和城市低語一樣），略過或看完才進首頁／團
 
@@ -113,7 +118,10 @@ class _RootGateState extends State<RootGate> with WidgetsBindingObserver {
     TourService.refresh();
     TourService.createAndroidChannel();
     // 旅程回憶卡：手機上存一份團的摘要（解散後還能做卡片）
-    MemoryStore.load();
+    // 不在團裡時伺服器不會再輪詢，所以讀完回憶卡後自己更新一次小工具（剛解散 14 天內顯示回憶卡）
+    MemoryStore.load().then((_) {
+      if (TourService.loaded.value && TourService.current.value == null) TourWidget.sync(null);
+    });
     TourService.current.addListener(_saveMemory);
     TourService.incomingCall.addListener(_onIncomingCall);
     TourService.incomingRoll.addListener(_onIncomingRoll);
@@ -126,6 +134,7 @@ class _RootGateState extends State<RootGate> with WidgetsBindingObserver {
     AiyaStore.load();
     _initPush();
     _listenLinks();
+    _listenWidget();
   }
 
   @override
@@ -140,6 +149,7 @@ class _RootGateState extends State<RootGate> with WidgetsBindingObserver {
     TourService.current.removeListener(_saveMemory);
     PassStore.notice.removeListener(_onPassNotice);
     _linkSub?.cancel();
+    _widgetSub?.cancel();
     super.dispose();
   }
 
@@ -232,6 +242,44 @@ class _RootGateState extends State<RootGate> with WidgetsBindingObserver {
       openTourLink(context, link);
     }).catchError((_) {});
     _linkSub = links.uriLinkStream.listen(handle, onError: (_) {});
+  }
+
+  /// 點了主畫面／鎖定畫面的小工具：tourchip://widget/<目標>
+  void _listenWidget() {
+    HomeWidget.initiallyLaunchedFromHomeWidget().then(_openWidget).catchError((_) {});
+    _widgetSub = HomeWidget.widgetClicked.listen(_openWidget, onError: (_) {});
+  }
+
+  Future<void> _openWidget(Uri? uri) async {
+    final target = TourWidget.target(uri);
+    if (target == null || !mounted) return;
+    // 從小工具打開就直接進團（不先看導覽）
+    if (!_introDone) setState(() => _introDone = true);
+    for (var i = 0; i < 30 && !TourService.loaded.value; i++) {
+      await Future.delayed(const Duration(milliseconds: 300));
+    }
+    if (!mounted) return;
+    final nav = Navigator.of(context);
+    nav.popUntil((r) => r.isFirst);
+    final g = TourService.current.value;
+    switch (target) {
+      case 'gather' when g?.call != null:
+        if (g!.isStaff) {
+          await nav.push(MaterialPageRoute(builder: (_) => const RollCallScreen(showCall: true)));
+        } else {
+          await showCallInfo(context);
+        }
+      case 'gather' || 'itinerary' when g != null:
+        await nav.push(MaterialPageRoute(builder: (_) => const ItineraryScreen()));
+      case 'roll' when g != null:
+        await nav.push(MaterialPageRoute(builder: (_) => const RollCallScreen()));
+      case 'scan' when g == null:
+        await scanAndOpen(context);
+      case 'memory' when g == null && MemoryStore.latest.value != null:
+        await nav.push(MaterialPageRoute(builder: (_) => MemoryCardScreen(memory: MemoryStore.latest.value!)));
+      default:
+        break; // map、home：首頁或團的地圖本來就是第一層
+    }
   }
 
   void _onIncomingCall() {

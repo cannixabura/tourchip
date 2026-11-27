@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 由 tool/gen_widget_strings.py 產生，請改 tool/i18n/widget_strings.json -->
+<resources>
+    <string name="widget_gather_name">다음 집합</string>
+    <string name="widget_gather_desc">다음 집합 시간, 장소, 카운트다운. 잠금 상태에서는 장소를 가립니다.</string>
+</resources>

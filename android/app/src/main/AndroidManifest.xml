@@ -57,6 +57,13 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+        <!-- 主畫面小工具「下一個集合」（NextGatherWidget.kt；資料由 lib/tour/tour_widget.dart 寫入） -->
+        <receiver android:name=".NextGatherWidget" android:exported="false" android:label="@string/widget_gather_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_gather_info" />
+        </receiver>
         <service android:name=".CastService" android:exported="false" android:foregroundServiceType="microphone|mediaPlayback" />
     </application>
     <!-- Required to query activities that can process text, see:

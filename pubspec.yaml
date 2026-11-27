@@ -47,6 +47,7 @@ dependencies:
   flutter_tts: ^4.2.5
   livekit_client: ^2.13.2
   speech_to_text: ^7.5.0
+  home_widget: ^0.10.0
 
 dev_dependencies:
   flutter_test:
