@@ -64,6 +64,8 @@ h1 em { font-style: normal; background: linear-gradient(90deg, var(--aurora-viol
 .store small { font-size: 12px; color: var(--ink-faint); letter-spacing: .5px; }
 .store:hover, .store:focus-visible { border-color: var(--aurora-violet); box-shadow: 0 0 18px rgba(157, 92, 255, 0.35); }
 .free { margin: 16px 0 0; font-size: 14px; color: var(--ink-faint); }
+.free.play { margin-top: 14px; color: var(--ink-muted); }
+.free.play::before { content: "✓"; margin-right: 6px; color: var(--aurora-blue); }
 .phone { width: 100%; max-width: 330px; margin: 0 auto; border-radius: 34px; overflow: hidden; border: 1px solid var(--glass-line);
   box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 70px rgba(180,76,255,.3); background: var(--night-800); }
 .phone img { display: block; width: 100%; height: auto; }
