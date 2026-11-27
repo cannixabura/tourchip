@@ -3,4 +3,10 @@
 <resources>
     <string name="widget_gather_name">次の集合</string>
     <string name="widget_gather_desc">次の集合の時間・場所・カウントダウン。ロック中は場所を隠します。</string>
+    <string name="widget_today_name">今日の予定</string>
+    <string name="widget_today_desc">今日と明日の集合場所、天気、乗るバス。</string>
+    <string name="widget_roll_name">点呼の状況</string>
+    <string name="widget_roll_desc">リーダー用：点呼と集合の人数、助けが必要な人数。</string>
+    <string name="widget_lost_name">迷子になった</string>
+    <string name="widget_call_name">集合</string>
 </resources>

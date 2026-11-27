@@ -3,4 +3,10 @@
 <resources>
     <string name="widget_gather_name">Następna zbiórka</string>
     <string name="widget_gather_desc">Godzina, miejsce i odliczanie do następnej zbiórki. Miejsce jest ukryte, gdy telefon jest zablokowany.</string>
+    <string name="widget_today_name">Plan na dziś</string>
+    <string name="widget_today_desc">Miejsca zbiórki na dziś i jutro, pogoda i twój autokar.</string>
+    <string name="widget_roll_name">Stan obecności</string>
+    <string name="widget_roll_desc">Dla liderów: obecni na zbiórce i kto potrzebuje pomocy.</string>
+    <string name="widget_lost_name">Zgubiłem się</string>
+    <string name="widget_call_name">Zbiórka</string>
 </resources>

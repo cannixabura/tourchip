@@ -3,4 +3,10 @@
 <resources>
     <string name="widget_gather_name">अगली बार इकट्ठा</string>
     <string name="widget_gather_desc">अगली बार इकट्ठा होने का समय, जगह और उलटी गिनती। फ़ोन लॉक होने पर जगह छिपी रहती है।</string>
+    <string name="widget_today_name">आज की योजना</string>
+    <string name="widget_today_desc">आज और कल की मिलने की जगहें, मौसम और आपकी बस।</string>
+    <string name="widget_roll_name">हाज़िरी की स्थिति</string>
+    <string name="widget_roll_desc">लीडर के लिए: हाज़िरी और इकट्ठा होने की गिनती, और किसे मदद चाहिए।</string>
+    <string name="widget_lost_name">मैं भटक गया</string>
+    <string name="widget_call_name">इकट्ठा</string>
 </resources>

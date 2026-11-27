@@ -3,4 +3,10 @@
 <resources>
     <string name="widget_gather_name">Další sraz</string>
     <string name="widget_gather_desc">Čas, místo a odpočet dalšího srazu. Při zamčeném telefonu je místo skryté.</string>
+    <string name="widget_today_name">Dnešní plán</string>
+    <string name="widget_today_desc">Místa srazu na dnes a zítra, počasí a váš autobus.</string>
+    <string name="widget_roll_name">Stav kontroly</string>
+    <string name="widget_roll_desc">Pro vedoucí: kolik lidí je na místě a kdo potřebuje pomoc.</string>
+    <string name="widget_lost_name">Ztratil jsem se</string>
+    <string name="widget_call_name">Sraz</string>
 </resources>

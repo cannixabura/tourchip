@@ -64,6 +64,20 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_gather_info" />
         </receiver>
+        <!-- 「今天行程」「點名狀態」小工具、小工具上的「收到」「我到了」按鈕（TodayWidget.kt、RollWidget.kt、TourWidgetKit.kt） -->
+        <receiver android:name=".TodayWidget" android:exported="false" android:label="@string/widget_today_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_today_info" />
+        </receiver>
+        <receiver android:name=".RollWidget" android:exported="false" android:label="@string/widget_roll_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_roll_info" />
+        </receiver>
+        <receiver android:name=".WidgetActionReceiver" android:exported="false" />
         <service android:name=".CastService" android:exported="false" android:foregroundServiceType="microphone|mediaPlayback" />
     </application>
     <!-- Required to query activities that can process text, see:

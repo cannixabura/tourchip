@@ -7,6 +7,10 @@ struct TourLiveBundle: WidgetBundle {
   var body: some Widget {
     GatherLiveActivity()
     NextGatherWidget()
+    TodayWidget()
+    RollWidget()
+    LostControl()
+    GatherControl()
   }
 }
 

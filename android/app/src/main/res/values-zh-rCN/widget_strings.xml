@@ -3,4 +3,10 @@
 <resources>
     <string name="widget_gather_name">下一个集合</string>
     <string name="widget_gather_desc">下一个集合的时间、地点与倒数；锁定时会遮住地点。</string>
+    <string name="widget_today_name">今天行程</string>
+    <string name="widget_today_desc">今天和明天的集合点、天气与你的车。</string>
+    <string name="widget_roll_name">点名状态</string>
+    <string name="widget_roll_desc">给领队：点名与集合的人数、需要帮忙的人数。</string>
+    <string name="widget_lost_name">我迷路了</string>
+    <string name="widget_call_name">集合</string>
 </resources>

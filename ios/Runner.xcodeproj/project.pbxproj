@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		141A0C58FC2A8509D6BDD081 /* TourLiveBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 999CE1DA0CBF548BE5C1BCCF /* TourLiveBundle.swift */; };
 		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
+		1C4D3A33D40440EC66BCD979 /* TourWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09FFFD200F92BECC61C2C58A /* TourWidgets.swift */; };
 		3007BD9A0068052084792FF7 /* group_call.caf in Resources */ = {isa = PBXBuildFile; fileRef = AD811E0CF20A3DE575ADDD4B /* group_call.caf */; };
 		30C7E85C7DF99C6748F40CBA /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5D8995CC9B7C78453FA3F14B /* WidgetKit.framework */; };
 		331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 331C807B294A618700263BE5 /* RunnerTests.swift */; };
@@ -78,6 +79,7 @@
 		03AF155058DF49E2CE1D260C /* TourLive.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = TourLive.xcconfig; sourceTree = "<group>"; };
 		06CED895FED01D0E58AD51B5 /* Pods-RunnerTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.release.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.release.xcconfig"; sourceTree = "<group>"; };
 		0729ACF611D1C2B0079C22A9 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		09FFFD200F92BECC61C2C58A /* TourWidgets.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TourWidgets.swift; sourceTree = "<group>"; };
 		0C9FFD13325BD922833FB898 /* Pods-RunnerTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debug.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debug.xcconfig"; sourceTree = "<group>"; };
 		10A3AFB161FD792F2D52ECB9 /* es */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GeneratedPluginRegistrant.h; sourceTree = "<group>"; };
@@ -220,6 +222,7 @@
 				38B2C14E6838B6B99A600379 /* NextGatherWidget.swift */,
 				5ED7FD4A558F99248B33C45E /* Localizable.xcstrings */,
 				1A7AEF9AF19F7485990C2AFE /* TourLive.entitlements */,
+				09FFFD200F92BECC61C2C58A /* TourWidgets.swift */,
 			);
 			name = TourLive;
 			path = TourLive;
@@ -568,6 +571,7 @@
 				5B40605538205880D05E91BD /* GatherAttributes.swift in Sources */,
 				141A0C58FC2A8509D6BDD081 /* TourLiveBundle.swift in Sources */,
 				AA75B27CE3658E9FCDA0D048 /* NextGatherWidget.swift in Sources */,
+				1C4D3A33D40440EC66BCD979 /* TourWidgets.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

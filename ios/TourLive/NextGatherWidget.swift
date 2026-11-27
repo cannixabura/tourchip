@@ -1,12 +1,13 @@
+import AppIntents
 import SwiftUI
 import WidgetKit
 
-// 主畫面／鎖定畫面的「下一個集合」小工具（規劃：docs/widget_plan.md）。
+// 主畫面／鎖定畫面的「下一個集合」小工具（規劃：docs/widget_plan.md）；共用的快照、樣式也在這裡。
 // 資料由 App（lib/tour/tour_widget.dart）寫進 App Group：文字已經翻譯好、時間已經是集合點當地時間。
-// 這裡不連網、不登入、不翻譯，只負責畫；倒數用系統的計時元件自己跑。
-// 隱私：快照裡沒有任何人的名字、團號、房號、電話；集合地點在鎖住時遮住（privacySensitive）。
+// 這裡不翻譯，只負責畫；倒數用系統的計時元件自己跑。只有按鈕（TourWidgets.swift 的 WidgetActionIntent）會連網。
+// 隱私：快照裡沒有任何人的名字、房號、電話；集合地點、車牌、團號在鎖住時遮住（privacySensitive）。
 
-private let appGroup = "group.com.softchip.tourchip"
+let tourAppGroup = "group.com.softchip.tourchip"
 
 // MARK: - 快照
 
@@ -25,11 +26,42 @@ struct WidgetSnap: Decodable {
     let sub: String
     let link: String
     let status: Status?
+    /// 團員還沒按收到的集合 id（小工具的「收到」按鈕）
+    let ack: String?
     var atDate: Date { Date(timeIntervalSince1970: at / 1000) }
     var untilDate: Date { Date(timeIntervalSince1970: until / 1000) }
   }
   struct Alert: Decodable { let text: String; let link: String }
-  struct Weather: Decodable { let icon: String; let text: String }
+  struct Weather: Decodable { let icon: String; let text: String; let rain: String? }
+  /// 按鈕用的憑證（伺服器簽章；只能按收到、我到了）
+  struct Act: Decodable { let url: String; let uid: String; let code: String; let exp: Int64; let t: String }
+  struct Roll: Decodable { let id: String }
+  struct RollStaff: Decodable {
+    let title: String
+    let here: Int
+    let total: Int
+    let short: String
+    let ratio: Double
+    let line: String
+    let detail: String
+    let help: Int
+    let missing: String?
+  }
+  struct Today: Decodable {
+    struct Stop: Decodable {
+      let at: Double
+      let until: Double
+      let time: String
+      let place: String
+      let sub: String
+      var atDate: Date { Date(timeIntervalSince1970: at / 1000) }
+      var untilDate: Date { Date(timeIntervalSince1970: until / 1000) }
+    }
+    struct Day: Decodable { let date: String; let stops: [Stop] }
+    let days: [Day]
+    let weather: Weather?
+  }
+  struct Ann: Decodable { let text: String; let at: Double }
 
   let v: Int
   let state: String // none | ended | group
@@ -40,18 +72,44 @@ struct WidgetSnap: Decodable {
   let alert: Alert?
   let weather: Weather?
   let link: String?
+  let act: Act?
+  let roll: Roll?
+  let rollStaff: RollStaff?
+  let today: Today?
+  let ann: Ann?
+  let bus: String?
   let t: [String: String]
 
   func text(_ k: String, _ fallback: String) -> String { t[k] ?? fallback }
   var isStaff: Bool { role == "staff" }
 
   static func load() -> WidgetSnap? {
-    guard let raw = UserDefaults(suiteName: appGroup)?.string(forKey: "snap"), let data = raw.data(using: .utf8) else { return nil }
+    guard let raw = UserDefaults(suiteName: tourAppGroup)?.string(forKey: "snap"), let data = raw.data(using: .utf8) else { return nil }
     return try? JSONDecoder().decode(WidgetSnap.self, from: data)
   }
 }
 
-// MARK: - Timeline
+/// 按了按鈕之後先記下來（App 下次寫快照前，小工具就先顯示「已收到」或「沒送出」）
+enum WidgetMarks {
+  private static let key = "marks"
+  static func set(_ mark: String) {
+    let d = UserDefaults(suiteName: tourAppGroup)
+    var all = d?.dictionary(forKey: key) as? [String: Double] ?? [:]
+    let now = Date().timeIntervalSince1970
+    all = all.filter { now - $0.value < 86400 }
+    all[mark] = now
+    d?.set(all, forKey: key)
+  }
+  /// within：多久之內的才算（秒）
+  static func has(_ mark: String, within: Double = 86400) -> Bool {
+    guard let at = (UserDefaults(suiteName: tourAppGroup)?.dictionary(forKey: key) as? [String: Double])?[mark] else { return false }
+    return Date().timeIntervalSince1970 - at < within
+  }
+  static func done(_ op: String, _ id: String) -> Bool { has("done:\(op):\(id)") }
+  static func failed(_ op: String, _ id: String) -> Bool { !done(op, id) && has("fail:\(op):\(id)", within: 600) }
+}
+
+// MARK: - Timeline（三個小工具共用）
 
 struct GatherEntry: TimelineEntry {
   let date: Date
@@ -78,7 +136,8 @@ struct GatherProvider: TimelineProvider {
   func placeholder(in context: Context) -> GatherEntry { GatherEntry(date: Date(), snap: nil, preview: true) }
 
   func getSnapshot(in context: Context, completion: @escaping (GatherEntry) -> Void) {
-    completion(GatherEntry(date: Date(), snap: WidgetSnap.load(), preview: context.isPreview && WidgetSnap.load() == nil))
+    let snap = WidgetSnap.load()
+    completion(GatherEntry(date: Date(), snap: snap, preview: context.isPreview && snap == nil))
   }
 
   func getTimeline(in context: Context, completion: @escaping (Timeline<GatherEntry>) -> Void) {
@@ -89,6 +148,9 @@ struct GatherProvider: TimelineProvider {
     for it in snap?.items ?? [] {
       if it.atDate > now { dates.insert(it.atDate) }
       if it.untilDate > now { dates.insert(it.untilDate) }
+    }
+    for day in snap?.today?.days ?? [] {
+      for s in day.stops where s.untilDate > now { dates.insert(s.untilDate) }
     }
     if let e = snap?.endsAt, e > 0 {
       let d = Date(timeIntervalSince1970: e / 1000)
@@ -102,13 +164,13 @@ struct GatherProvider: TimelineProvider {
 
 // MARK: - 樣式
 
-private extension Color {
+extension Color {
   init(hex: Int) {
     self.init(red: Double((hex >> 16) & 0xFF) / 255, green: Double((hex >> 8) & 0xFF) / 255, blue: Double(hex & 0xFF) / 255)
   }
 }
 
-private enum Palette {
+enum Palette {
   static let ink = Color(red: 0.95, green: 0.94, blue: 1.0)
   static let muted = Color(red: 0.73, green: 0.71, blue: 0.84)
   static let night = Color(red: 0.03, green: 0.04, blue: 0.12)
@@ -124,11 +186,14 @@ private enum Palette {
     default: return muted
     }
   }
+  static var background: some View {
+    LinearGradient(colors: [night2, night], startPoint: .topLeading, endPoint: .bottomTrailing)
+  }
 }
 
-private func url(_ link: String?) -> URL? { URL(string: "tourchip://widget/\(link ?? "home")?homeWidget") }
+func tourURL(_ link: String?) -> URL? { URL(string: "tourchip://widget/\(link ?? "home")?homeWidget") }
 
-private func weatherSymbol(_ icon: String) -> String {
+func weatherSymbol(_ icon: String) -> String {
   switch icon {
   case "sun": return "sun.max.fill"
   case "partly": return "cloud.sun.fill"
@@ -140,7 +205,7 @@ private func weatherSymbol(_ icon: String) -> String {
 }
 
 /// 倒數：到點之前倒數，到點之後顯示「現在集合」
-private struct CountdownText: View {
+struct CountdownText: View {
   let at: Date
   let now: Date
   let nowText: String
@@ -156,43 +221,94 @@ private struct CountdownText: View {
   }
 }
 
-// MARK: - 畫面
+struct GroupTitle: View {
+  let snap: WidgetSnap?
+  var body: some View {
+    HStack(spacing: 4) {
+      Image(systemName: "flag.fill").font(.caption).foregroundStyle(snap?.group.map { Color(hex: $0.color) } ?? Palette.violet)
+      Text(snap?.group?.name ?? snap?.text("app", "TourChip") ?? "TourChip").font(.caption).foregroundStyle(Palette.muted).lineLimit(1)
+    }
+  }
+}
 
-struct NextGatherView: View {
-  @Environment(\.widgetFamily) private var family
-  let entry: GatherEntry
+struct AlertBadge: View {
+  let text: String
+  var body: some View {
+    HStack(spacing: 4) {
+      Image(systemName: "exclamationmark.triangle.fill")
+      Text(text).lineLimit(1).minimumScaleFactor(0.7)
+    }
+    .font(.caption.weight(.bold)).foregroundStyle(Palette.night)
+    .padding(.horizontal, 7).padding(.vertical, 3)
+    .background(Capsule().fill(Palette.danger))
+  }
+}
+
+struct WeatherLine: View {
+  let w: WidgetSnap.Weather
+  var rain = false
+  var body: some View {
+    HStack(spacing: 4) {
+      Image(systemName: weatherSymbol(w.icon)).symbolRenderingMode(.multicolor)
+      Text(rain && w.rain != nil ? "\(w.text)  \(w.rain!)" : w.text).lineLimit(1)
+    }.font(.caption2).foregroundStyle(Palette.muted)
+  }
+}
+
+/// 團員的按鈕：領隊在點名 →「我到了」；集合還沒收到 →「收到」。按了先顯示結果，App 下次更新再對齊伺服器。
+struct MemberAction: View {
+  let snap: WidgetSnap
+  let item: WidgetSnap.Item?
+  let tint: Color
+  var compact = false
 
   var body: some View {
-    Group {
-      if entry.preview {
-        preview
-      } else {
-        switch entry.state {
-        case "group": groupView
-        case "ended": endedView
-        default: joinView
+    if snap.isStaff || snap.act == nil {
+      EmptyView()
+    } else if let r = snap.roll {
+      button(op: "here", id: r.id, label: snap.text("here", "I'm here"), done: snap.text("answered", "Answered"))
+    } else if let it = item, let id = it.ack, it.untilDate > Date() {
+      button(op: "ack", id: id, label: snap.text("ack", "Got it"), done: snap.text("acked", "Got it"))
+    }
+  }
+
+  @ViewBuilder private func button(op: String, id: String, label: String, done: String) -> some View {
+    if WidgetMarks.done(op, id) {
+      HStack(spacing: 4) {
+        Circle().fill(Palette.ok).frame(width: 7, height: 7)
+        Text(done).font(.caption2.weight(.semibold)).foregroundStyle(Palette.ok).lineLimit(1)
+      }
+    } else {
+      VStack(alignment: .leading, spacing: 2) {
+        Button(intent: WidgetActionIntent(op: op, id: id)) {
+          Label(label, systemImage: op == "here" ? "hand.raised.fill" : "checkmark")
+            .font((compact ? Font.caption : Font.subheadline).weight(.bold))
+            .lineLimit(1).minimumScaleFactor(0.7)
+            .frame(maxWidth: compact ? .infinity : nil)
+        }
+        .buttonStyle(.borderedProminent)
+        .tint(tint)
+        if WidgetMarks.failed(op, id) {
+          Text(snap.text("retry", "Not sent. Open the app and try again.")).font(.caption2).foregroundStyle(Palette.warn).lineLimit(1).minimumScaleFactor(0.6)
         }
       }
     }
-    .widgetURL(url(tapLink))
+  }
+}
+
+/// 未入團、解散後：三個小工具共用
+struct IdleView: View {
+  @Environment(\.widgetFamily) private var family
+  let snap: WidgetSnap?
+  let state: String
+
+  var body: some View {
+    if state == "ended" { ended } else { join }
   }
 
-  private var snap: WidgetSnap? { entry.snap }
   private var tint: Color { snap?.group.map { Color(hex: $0.color) } ?? Palette.violet }
-  private var nowText: String { snap?.text("now", "Gather now") ?? "Gather now" }
-  private var placeWord: String { snap?.text("place", "Meeting point") ?? "Meeting point" }
 
-  private var tapLink: String {
-    switch entry.state {
-    case "group": return snap?.alert?.link ?? entry.current?.link ?? snap?.link ?? "itinerary"
-    case "ended": return "memory"
-    default: return "scan"
-    }
-  }
-
-  // MARK: 未入團
-
-  @ViewBuilder private var joinView: some View {
+  @ViewBuilder private var join: some View {
     let join = snap?.text("join", "Scan your leader's QR code to join") ?? "Scan your leader's QR code to join"
     switch family {
     case .accessoryInline:
@@ -209,7 +325,7 @@ struct NextGatherView: View {
       }.frame(maxWidth: .infinity, alignment: .leading)
     default:
       VStack(alignment: .leading, spacing: 6) {
-        appTitle
+        GroupTitle(snap: snap)
         Spacer(minLength: 0)
         Image(systemName: "qrcode.viewfinder").font(.system(size: family == .systemSmall ? 30 : 34)).foregroundStyle(Palette.violet)
         Text(join).font(.subheadline.weight(.semibold)).foregroundStyle(Palette.ink).lineLimit(3).minimumScaleFactor(0.8)
@@ -217,16 +333,7 @@ struct NextGatherView: View {
     }
   }
 
-  private var appTitle: some View {
-    HStack(spacing: 4) {
-      Image(systemName: "flag.fill").font(.caption).foregroundStyle(Palette.violet)
-      Text(snap?.text("app", "TourChip") ?? "TourChip").font(.caption).foregroundStyle(Palette.muted).lineLimit(1)
-    }
-  }
-
-  // MARK: 解散後（回憶卡）
-
-  @ViewBuilder private var endedView: some View {
+  @ViewBuilder private var ended: some View {
     let thanks = snap?.text("ended", "Thanks for traveling together") ?? ""
     let memory = snap?.text("memory", "Trip memory card") ?? ""
     switch family {
@@ -241,7 +348,7 @@ struct NextGatherView: View {
       }.frame(maxWidth: .infinity, alignment: .leading)
     default:
       VStack(alignment: .leading, spacing: 6) {
-        groupTitle
+        GroupTitle(snap: snap)
         Spacer(minLength: 0)
         Image(systemName: "sparkles").font(.title2).foregroundStyle(tint)
         Text(thanks).font(.subheadline.weight(.semibold)).foregroundStyle(Palette.ink).lineLimit(2).minimumScaleFactor(0.8)
@@ -249,15 +356,55 @@ struct NextGatherView: View {
       }.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
   }
+}
 
-  private var groupTitle: some View {
-    HStack(spacing: 4) {
-      Image(systemName: "flag.fill").font(.caption).foregroundStyle(tint)
-      Text(snap?.group?.name ?? "").font(.caption).foregroundStyle(Palette.muted).lineLimit(1)
+/// 還沒有資料時的骨架
+struct PreviewSkeleton: View {
+  var body: some View {
+    VStack(alignment: .leading, spacing: 6) {
+      GroupTitle(snap: nil)
+      Spacer(minLength: 0)
+      Text("14:30").font(.system(size: 22, weight: .bold)).foregroundStyle(Palette.ink)
+      Text("00:23:41").font(.system(size: 20, weight: .semibold).monospacedDigit()).foregroundStyle(Palette.violet)
+      Text("··········").font(.caption).foregroundStyle(Palette.muted)
     }
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    .redacted(reason: .placeholder)
+  }
+}
+
+// MARK: - 「下一個集合」畫面
+
+struct NextGatherView: View {
+  @Environment(\.widgetFamily) private var family
+  let entry: GatherEntry
+
+  var body: some View {
+    Group {
+      if entry.preview {
+        PreviewSkeleton()
+      } else if entry.state == "group" {
+        groupView
+      } else {
+        IdleView(snap: snap, state: entry.state)
+      }
+    }
+    .widgetURL(tourURL(tapLink))
   }
 
-  // MARK: 在團裡
+  private var snap: WidgetSnap? { entry.snap }
+  private var tint: Color { snap?.group.map { Color(hex: $0.color) } ?? Palette.violet }
+  private var nowText: String { snap?.text("now", "Gather now") ?? "Gather now" }
+
+  private var tapLink: String {
+    switch entry.state {
+    case "group":
+      if snap?.roll != nil { return "roll" }
+      return snap?.alert?.link ?? entry.current?.link ?? snap?.link ?? "itinerary"
+    case "ended": return "memory"
+    default: return "scan"
+    }
+  }
 
   @ViewBuilder private var groupView: some View {
     if let it = entry.current {
@@ -276,7 +423,7 @@ struct NextGatherView: View {
   @ViewBuilder private var noneView: some View {
     let none = snap?.text("none", "No gather call right now") ?? ""
     switch family {
-    case .accessoryInline: Label(none, systemImage: "flag")
+    case .accessoryInline: Label(snap?.alert?.text ?? none, systemImage: "flag")
     case .accessoryCircular: ZStack { AccessoryWidgetBackground(); Image(systemName: "flag").font(.title2) }
     case .accessoryRectangular:
       VStack(alignment: .leading, spacing: 1) {
@@ -286,11 +433,16 @@ struct NextGatherView: View {
       }.frame(maxWidth: .infinity, alignment: .leading)
     default:
       VStack(alignment: .leading, spacing: 6) {
-        groupTitle
+        GroupTitle(snap: snap)
         Spacer(minLength: 0)
-        if let a = snap?.alert { alertBadge(a) }
-        Text(none).font(.subheadline.weight(.semibold)).foregroundStyle(Palette.ink).lineLimit(2)
-        if let w = snap?.weather { weatherLine(w) }
+        if let a = snap?.alert { AlertBadge(text: a.text) }
+        if snap?.roll != nil, let s = snap {
+          Text(s.text("rolling", "Roll call")).font(.subheadline.weight(.semibold)).foregroundStyle(Palette.ink).lineLimit(1)
+          MemberAction(snap: s, item: nil, tint: tint, compact: family == .systemSmall)
+        } else {
+          Text(none).font(.subheadline.weight(.semibold)).foregroundStyle(Palette.ink).lineLimit(2)
+        }
+        if let w = snap?.weather { WeatherLine(w: w) }
       }.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
   }
@@ -317,43 +469,36 @@ struct NextGatherView: View {
     }
   }
 
-  private func alertBadge(_ a: WidgetSnap.Alert) -> some View {
-    HStack(spacing: 4) {
-      Image(systemName: "exclamationmark.triangle.fill")
-      Text(a.text).lineLimit(1).minimumScaleFactor(0.7)
+  /// 有按鈕就顯示按鈕，沒有就顯示狀態
+  @ViewBuilder private func footer(_ it: WidgetSnap.Item, compact: Bool) -> some View {
+    if let s = snap, !s.isStaff, s.act != nil, s.roll != nil || it.ack != nil {
+      MemberAction(snap: s, item: it, tint: tint, compact: compact)
+    } else if let s = it.status {
+      statusLine(s)
     }
-    .font(.caption.weight(.bold)).foregroundStyle(Palette.night)
-    .padding(.horizontal, 7).padding(.vertical, 3)
-    .background(Capsule().fill(Palette.danger))
-  }
-
-  private func weatherLine(_ w: WidgetSnap.Weather) -> some View {
-    HStack(spacing: 4) {
-      Image(systemName: weatherSymbol(w.icon)).symbolRenderingMode(.multicolor)
-      Text(w.text).lineLimit(1)
-    }.font(.caption2).foregroundStyle(Palette.muted)
   }
 
   private func small(_ it: WidgetSnap.Item) -> some View {
     VStack(alignment: .leading, spacing: 3) {
-      groupTitle
+      GroupTitle(snap: snap)
       Spacer(minLength: 0)
-      if let a = snap?.alert { alertBadge(a) }
+      if let a = snap?.alert { AlertBadge(text: a.text) }
       timeLine(it, size: 20)
       CountdownText(at: it.atDate, now: entry.date, nowText: nowText, size: 22).foregroundStyle(tint)
       placeText(it)
-      if let s = it.status { statusLine(s) }
+      footer(it, compact: true)
     }.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
   }
 
   private func medium(_ it: WidgetSnap.Item) -> some View {
     VStack(alignment: .leading, spacing: 4) {
       HStack {
-        groupTitle
+        GroupTitle(snap: snap)
         Spacer(minLength: 4)
-        if let w = snap?.weather { weatherLine(w) }
+        if let a = snap?.ann { Label(a.text, systemImage: "megaphone.fill").font(.caption2).foregroundStyle(Palette.warn).lineLimit(1) }
+        else if let w = snap?.weather { WeatherLine(w: w) }
       }
-      if let a = snap?.alert { alertBadge(a) }
+      if let a = snap?.alert { AlertBadge(text: a.text) }
       HStack(alignment: .bottom) {
         VStack(alignment: .leading, spacing: 2) {
           timeLine(it, size: 22)
@@ -376,7 +521,7 @@ struct NextGatherView: View {
           }
         }
       }
-      if let s = it.status { statusLine(s) }
+      footer(it, compact: false)
     }.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
   }
 
@@ -432,20 +577,6 @@ struct NextGatherView: View {
     Label(snap?.alert?.text ?? [it.title, it.zone].filter { !$0.isEmpty }.joined(separator: " "),
           systemImage: snap?.alert != nil ? "exclamationmark.triangle.fill" : "flag.fill")
   }
-
-  // MARK: 骨架
-
-  private var preview: some View {
-    VStack(alignment: .leading, spacing: 6) {
-      appTitle
-      Spacer(minLength: 0)
-      Text("14:30").font(.system(size: 22, weight: .bold)).foregroundStyle(Palette.ink)
-      Text("00:23:41").font(.system(size: 20, weight: .semibold).monospacedDigit()).foregroundStyle(Palette.violet)
-      Text("··········").font(.caption).foregroundStyle(Palette.muted)
-    }
-    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-    .redacted(reason: .placeholder)
-  }
 }
 
 // MARK: - Widget
@@ -456,12 +587,10 @@ struct NextGatherWidget: Widget {
   var body: some WidgetConfiguration {
     StaticConfiguration(kind: kind, provider: GatherProvider()) { entry in
       NextGatherView(entry: entry)
-        .containerBackground(for: .widget) {
-          LinearGradient(colors: [Palette.night2, Palette.night], startPoint: .topLeading, endPoint: .bottomTrailing)
-        }
+        .containerBackground(for: .widget) { Palette.background }
     }
-    .configurationDisplayName(Text("widget.name"))
-    .description(Text("widget.desc"))
+    .configurationDisplayName(Text("widget.gather.name"))
+    .description(Text("widget.gather.desc"))
     .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular, .accessoryCircular, .accessoryInline])
   }
 }

@@ -3,4 +3,10 @@
 <resources>
     <string name="widget_gather_name">Next meeting</string>
     <string name="widget_gather_desc">Time, place and countdown for your next meeting. The place is hidden while your phone is locked.</string>
+    <string name="widget_today_name">Today\'s plan</string>
+    <string name="widget_today_desc">Today\'s and tomorrow\'s meeting points, weather and your bus.</string>
+    <string name="widget_roll_name">Roll call status</string>
+    <string name="widget_roll_desc">For leaders: roll call and gather counts, and how many need help.</string>
+    <string name="widget_lost_name">I\'m lost</string>
+    <string name="widget_call_name">Gather</string>
 </resources>

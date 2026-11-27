@@ -338,6 +338,8 @@ class TourGroup {
   final int aiLeft;
   /// 團主、共同團主的房號（團主與共同團主看得到）
   final Map<String, String> staffRooms;
+  /// 主畫面小工具按鈕用的憑證 {uid, code, exp, t}（伺服器簽章；只能按收到、我到了）
+  final Map<String, dynamic>? wtoken;
 
   TourGroup.fromJson(Map<String, dynamic> j)
       : code = _str(j['code']), name = _str(j['name']), color = _str(j['color']), role = _str(j['role']), hostName = _str(j['hostName']),
@@ -399,7 +401,8 @@ class TourGroup {
         thanksOpen = (j['thanks'] as Map?)?['open'] == true,
         thanksSent = [for (final u in ((j['thanks'] as Map?)?['sent'] as List? ?? const [])) '$u'],
         aiLeft = _int(j['aiLeft']) ?? 0,
-        staffRooms = {for (final e in ((j['staffRooms'] as Map?) ?? const {}).entries) '${e.key}': '${e.value}'};
+        staffRooms = {for (final e in ((j['staffRooms'] as Map?) ?? const {}).entries) '${e.key}': '${e.value}'},
+        wtoken = j['wtoken'] is Map ? Map<String, dynamic>.from(j['wtoken'] as Map) : null;
 
   /// 還沒送過花的領隊（團主、共同團主，不含自己）
   List<TourStaff> thankable(String myUid) => staff.where((s) => s.uid != myUid && !thanksSent.contains(s.uid)).toList();

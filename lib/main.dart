@@ -25,6 +25,7 @@ import 'screens/join.dart';
 import 'screens/memory_card.dart';
 import 'screens/roll_call_screen.dart';
 import 'screens/itinerary_screen.dart';
+import 'screens/gather_screen.dart';
 import 'screens/social.dart';
 import 'screens/thanks.dart';
 import 'screens/together_screen.dart';
@@ -39,8 +40,17 @@ import 'ui/night.dart';
 @pragma('vm:entry-point')
 Future<void> _onBackgroundMessage(RemoteMessage message) async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  final type = message.data['type'];
   // 伺服器的無聲推播：App 還在（在背景）就回一聲，地圖上才不會變灰
-  if (message.data['type'] == 'tgroup_ping') await TourService.call('pong');
+  if (type == 'tgroup_ping') await TourService.call('pong');
+  // 主畫面小工具：集合、點名、解散（tgroup_wsync）或 12 分鐘沒聯絡（tgroup_ping）時，在背景更新小工具
+  if (type == 'tgroup_wsync' || type == 'tgroup_ping') {
+    await initZones();
+    await initLang();
+    await MemoryStore.load();
+    if (type == 'tgroup_ping' && !await TourWidget.checkInstalled()) return;
+    await TourWidget.backgroundSync(() => TourService.call('status', const {'w': 1}, false));
+  }
 }
 
 Future<void> main() async {
@@ -270,6 +280,16 @@ class _RootGateState extends State<RootGate> with WidgetsBindingObserver {
           await showCallInfo(context);
         }
       case 'gather' || 'itinerary' when g != null:
+        await nav.push(MaterialPageRoute(builder: (_) => const ItineraryScreen()));
+      // 控制中心的「我迷路了」：只打開確認畫面，不會直接送出
+      case 'lost' when g != null && !g.isStaff:
+        await askLost(context, g);
+      // 控制中心的「集合」：領隊打開發集合，團員打開集合卡（沒有集合就看行程表）
+      case 'call' when g != null && g.isStaff:
+        await nav.push(MaterialPageRoute(builder: (_) => const GatherScreen()));
+      case 'call' when g?.call != null:
+        await showCallInfo(context);
+      case 'call' when g != null:
         await nav.push(MaterialPageRoute(builder: (_) => const ItineraryScreen()));
       case 'roll' when g != null:
         await nav.push(MaterialPageRoute(builder: (_) => const RollCallScreen()));

@@ -1,6 +1,6 @@
 # 旅行團 TourChip：主畫面／鎖定畫面 Widget 規劃
 
-> 狀態：第一版已實作（2026-11-27，未 commit、未送審）；決定照 §9 的建議。對應現況：iOS 1.0.9 (21) 已上架、下一個 build 22；iOS 部署目標 18.0；Android `compileSdk 37`、minSdk 24。
+> 狀態：第一版、第二版、第三版都已實作（2026-11-27，未送審；後端 tourGroup 未部署）；決定照 §9 的建議。對應現況：iOS 1.0.9 (21) 已上架、下一個 build 22；iOS 部署目標 18.0；Android `compileSdk 37`、minSdk 24。
 
 ---
 
@@ -452,3 +452,38 @@ small                       medium
 
 上架前要做：
 - Apple Developer 網站建立 App Group `group.com.softchip.tourchip`，並在 `com.softchip.tourchip`、`com.softchip.tourchip.TourLive` 兩個 App ID 勾選（Xcode 自動簽署通常會自己處理，第一次在實機上 build 時確認）。
+
+## 11. 第二版＋第三版實作紀錄（2026-11-27）
+
+### 第二版
+- **今天行程**（iOS 大尺寸 `TodayWidget`、Android 4×4 `TodayWidget.kt`）：今天的集合點（都過了就換明天）、已過打勾、下一個醒目＋倒數、天氣（含降雨）、我的車（iOS 鎖住時遮住）、新公告。
+- **點名狀態**（領隊用；iOS 小／中／鎖定畫面長方形／圓形 `RollWidget`、Android 2×2／4×2 `RollWidget.kt`）：點名人數、進度條、晚到、需要幫忙；中尺寸多顯示還沒回答的團號（不放名字，iOS 鎖住時遮住）。沒有點名時顯示集合的收到人數。團員放了顯示「這個小工具給領隊用」。
+- **新公告**：24 小時內有公告就顯示「新公告 · 13:05」（不放內容），在下一個集合（中）與今天行程。
+
+### 第三版
+- **互動按鈕「收到」「我到了」**：
+  - 後端（`geo-service/tourgroup.js`、`tourgroup_api.js`）：`status` 回傳 `wtoken`（HMAC 簽章，綁定這個人在這一團，解散後一天失效；金鑰存在 Redis `tgroup_wsecret`）；新動作 `action: 'widget'`（不需要 Firebase 登入），只能做 `ack`、`here`，團主與共同團主不能用、退團後失效。測試 `tourgroup.widget.test.js`（geo-service 全部 240 個通過）。
+  - iOS：`WidgetActionIntent`（iOS 17+ 互動小工具），按了直接呼叫伺服器，先顯示「已收到／已回覆」或「沒送出，打開 App 再試」。
+  - Android：`WidgetActionReceiver`（廣播＋背景執行緒呼叫伺服器）。
+  - 鎖定畫面上的小工具不能按（系統限制），按鈕只在主畫面。
+- **控制中心（iOS 18）**：「我迷路了」（打開 App 的確認畫面，不會直接送出）、「集合」（領隊打開發集合，團員打開集合卡）。
+- **背景更新小工具**：
+  - App 每 10 分鐘問系統有沒有放小工具，有的話 `status` 帶 `w: 1`，伺服器記在 Redis `tgroup_wuser`。
+  - 發集合、點名、結束集合、解散時，伺服器對有放小工具的人送無聲推播 `tgroup_wsync`；App 在背景只拿團的狀態、只寫小工具（`TourWidget.backgroundSync`），不啟動位置、即時動態。
+  - 12 分鐘沒聯絡的無聲推播 `tgroup_ping` 也順便更新小工具（有放小工具才做）。
+
+### 實測（iOS 模擬器）
+- 下一個集合（小、中）：「收到」按鈕 → 送出內容正確（本機假伺服器收到 `{action:'widget', op:'ack', id, uid, code, exp, t}`）→ 兩個小工具都變「已收到」。
+- 今天行程（大）：版面正確；「我到了」→ 送出 `op:'here'` → 變「已回覆」。
+- 點名狀態：領隊版（警示、人數、進度條、未回答團號）、團員版（給領隊用）都正確。
+- 沒有實測：控制中心兩個控制項、鎖定畫面、Android 桌面上的實際畫面、正式伺服器上的按鈕（要先部署）、背景無聲推播更新。
+
+### 上線前要做
+1. 部署後端（只部署這個 function）：
+   ```
+   cd ~/lbs_dating_app/geo-service && npm test
+   cd ~/lbs_dating_app && firebase deploy --only functions:geo-service:tourGroup
+   ```
+   注意：`geo-service/index.js` 目前有別的工作階段未提交的改動（城市低語 widget），部署 `tourGroup` 會一起打包整個 geo-service 的程式碼，部署前先確認那些改動可以上線。
+2. 沒部署前，新版 App 也能用：拿不到 `wtoken` 就不顯示按鈕，其他小工具照常。
+3. Apple Developer 的 App Group（見 §10）。

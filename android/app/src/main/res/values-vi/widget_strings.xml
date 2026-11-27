@@ -3,4 +3,10 @@
 <resources>
     <string name="widget_gather_name">Lần tập trung tới</string>
     <string name="widget_gather_desc">Giờ, địa điểm và đếm ngược lần tập trung tới. Địa điểm được ẩn khi điện thoại khóa.</string>
+    <string name="widget_today_name">Lịch trình hôm nay</string>
+    <string name="widget_today_desc">Điểm tập trung hôm nay và ngày mai, thời tiết và xe của bạn.</string>
+    <string name="widget_roll_name">Tình trạng điểm danh</string>
+    <string name="widget_roll_desc">Cho trưởng đoàn: số người điểm danh, tập trung và cần giúp.</string>
+    <string name="widget_lost_name">Tôi bị lạc</string>
+    <string name="widget_call_name">Tập trung</string>
 </resources>

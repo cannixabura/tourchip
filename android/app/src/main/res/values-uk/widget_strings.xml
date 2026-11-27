@@ -3,4 +3,10 @@
 <resources>
     <string name="widget_gather_name">Наступний збір</string>
     <string name="widget_gather_desc">Час, місце й відлік до наступного збору. Коли телефон заблоковано, місце приховано.</string>
+    <string name="widget_today_name">План на сьогодні</string>
+    <string name="widget_today_desc">Місця збору на сьогодні й завтра, погода й ваш автобус.</string>
+    <string name="widget_roll_name">Стан переклички</string>
+    <string name="widget_roll_desc">Для керівників: скільки людей на місці й кому потрібна допомога.</string>
+    <string name="widget_lost_name">Я загубився</string>
+    <string name="widget_call_name">Збір</string>
 </resources>

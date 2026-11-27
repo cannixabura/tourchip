@@ -3,4 +3,10 @@
 <resources>
     <string name="widget_gather_name">Prossimo ritrovo</string>
     <string name="widget_gather_desc">Ora, luogo e conto alla rovescia del prossimo ritrovo. Il luogo è nascosto quando il telefono è bloccato.</string>
+    <string name="widget_today_name">Programma di oggi</string>
+    <string name="widget_today_desc">Punti di ritrovo di oggi e domani, meteo e il tuo pullman.</string>
+    <string name="widget_roll_name">Stato dell\'appello</string>
+    <string name="widget_roll_desc">Per i capigruppo: presenti all\'appello e al ritrovo, e chi ha bisogno di aiuto.</string>
+    <string name="widget_lost_name">Mi sono perso</string>
+    <string name="widget_call_name">Ritrovo</string>
 </resources>

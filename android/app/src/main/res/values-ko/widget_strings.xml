@@ -3,4 +3,10 @@
 <resources>
     <string name="widget_gather_name">다음 집합</string>
     <string name="widget_gather_desc">다음 집합 시간, 장소, 카운트다운. 잠금 상태에서는 장소를 가립니다.</string>
+    <string name="widget_today_name">오늘 일정</string>
+    <string name="widget_today_desc">오늘과 내일의 집합 장소, 날씨, 내 차량.</string>
+    <string name="widget_roll_name">출석 현황</string>
+    <string name="widget_roll_desc">리더용: 출석과 집합 인원, 도움이 필요한 인원.</string>
+    <string name="widget_lost_name">길을 잃었어요</string>
+    <string name="widget_call_name">집합</string>
 </resources>

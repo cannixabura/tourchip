@@ -24,6 +24,8 @@ import 'profile.dart';
 /// 旅行團的伺服器（geo-service/tourgroup_api.js，Cloud Function tourGroup）。
 /// 與城市低語共用同一個 Firebase 專案與後端；Redis 用 tgroup* 開頭，城市低語的低語團不受影響。
 const _url = String.fromEnvironment('TOUR_URL', defaultValue: 'https://asia-southeast1-mood-whisper-f7de9.cloudfunctions.net/tourGroup');
+/// 伺服器網址（主畫面小工具的按鈕直接呼叫）
+String get tourUrl => _url;
 
 /// 入團連結、團購券連結（Firebase Hosting 的 tourchip 網站）
 const linkHost = 'tourchip.web.app';
@@ -150,6 +152,7 @@ class TourService {
     _syncLoc(after);
     LiveCountdown.sync(after);
     TourWidget.sync(after);
+    TourWidget.checkInstalled();
     TourCast.sync(after);
     _schedulePoll();
   }
@@ -285,7 +288,8 @@ class TourService {
     _poll = Timer(Duration(seconds: g.call != null || g.rollId != null ? 10 : 15), refresh);
   }
 
-  static Future<void> refresh() => call('status');
+  /// 有放主畫面小工具的話帶 w: 1（伺服器在集合、點名、解散時送無聲推播，讓小工具在背景更新）
+  static Future<void> refresh() => call('status', {if (TourWidget.installed) 'w': 1});
 
   /// 回到前景
   static Future<void> resume() {

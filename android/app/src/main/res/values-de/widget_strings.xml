@@ -3,4 +3,10 @@
 <resources>
     <string name="widget_gather_name">Nächstes Treffen</string>
     <string name="widget_gather_desc">Uhrzeit, Ort und Countdown für das nächste Treffen. Der Ort ist bei gesperrtem Handy verborgen.</string>
+    <string name="widget_today_name">Heutiger Plan</string>
+    <string name="widget_today_desc">Treffpunkte von heute und morgen, Wetter und dein Bus.</string>
+    <string name="widget_roll_name">Anwesenheit</string>
+    <string name="widget_roll_desc">Für die Reiseleitung: Anwesenheit beim Treffen und wer Hilfe braucht.</string>
+    <string name="widget_lost_name">Ich habe mich verlaufen</string>
+    <string name="widget_call_name">Sammeln</string>
 </resources>

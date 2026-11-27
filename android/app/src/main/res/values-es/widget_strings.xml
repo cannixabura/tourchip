@@ -3,4 +3,10 @@
 <resources>
     <string name="widget_gather_name">Próxima reunión</string>
     <string name="widget_gather_desc">Hora, lugar y cuenta atrás de la próxima reunión. El lugar se oculta con el teléfono bloqueado.</string>
+    <string name="widget_today_name">Plan de hoy</string>
+    <string name="widget_today_desc">Puntos de encuentro de hoy y mañana, el tiempo y tu autobús.</string>
+    <string name="widget_roll_name">Estado de la lista</string>
+    <string name="widget_roll_desc">Para líderes: recuento de la lista y la reunión, y quién necesita ayuda.</string>
+    <string name="widget_lost_name">Estoy perdido</string>
+    <string name="widget_call_name">Reunir</string>
 </resources>

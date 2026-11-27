@@ -1,20 +1,182 @@
 {
-  "zh-Hant": ["下一個集合", "下一個集合的時間、地點與倒數；鎖住時會遮住地點。"],
-  "zh-Hans": ["下一个集合", "下一个集合的时间、地点与倒数；锁定时会遮住地点。"],
-  "en": ["Next meeting", "Time, place and countdown for your next meeting. The place is hidden while your phone is locked."],
-  "ja": ["次の集合", "次の集合の時間・場所・カウントダウン。ロック中は場所を隠します。"],
-  "ko": ["다음 집합", "다음 집합 시간, 장소, 카운트다운. 잠금 상태에서는 장소를 가립니다."],
-  "ms": ["Berkumpul seterusnya", "Masa, tempat dan kiraan detik untuk berkumpul seterusnya. Tempat disembunyikan semasa telefon dikunci."],
-  "id": ["Kumpul berikutnya", "Waktu, tempat, dan hitung mundur kumpul berikutnya. Tempat disembunyikan saat ponsel terkunci."],
-  "vi": ["Lần tập trung tới", "Giờ, địa điểm và đếm ngược lần tập trung tới. Địa điểm được ẩn khi điện thoại khóa."],
-  "th": ["รวมตัวครั้งถัดไป", "เวลา สถานที่ และนับถอยหลังการรวมตัวครั้งถัดไป ซ่อนสถานที่ขณะล็อกหน้าจอ"],
-  "pt": ["Próximo encontro", "Horário, local e contagem regressiva do próximo encontro. O local fica oculto com o celular bloqueado."],
-  "es": ["Próxima reunión", "Hora, lugar y cuenta atrás de la próxima reunión. El lugar se oculta con el teléfono bloqueado."],
-  "hi": ["अगली बार इकट्ठा", "अगली बार इकट्ठा होने का समय, जगह और उलटी गिनती। फ़ोन लॉक होने पर जगह छिपी रहती है।"],
-  "fr": ["Prochain rassemblement", "Heure, lieu et compte à rebours du prochain rassemblement. Le lieu est masqué quand le téléphone est verrouillé."],
-  "de": ["Nächstes Treffen", "Uhrzeit, Ort und Countdown für das nächste Treffen. Der Ort ist bei gesperrtem Handy verborgen."],
-  "it": ["Prossimo ritrovo", "Ora, luogo e conto alla rovescia del prossimo ritrovo. Il luogo è nascosto quando il telefono è bloccato."],
-  "cs": ["Další sraz", "Čas, místo a odpočet dalšího srazu. Při zamčeném telefonu je místo skryté."],
-  "pl": ["Następna zbiórka", "Godzina, miejsce i odliczanie do następnej zbiórki. Miejsce jest ukryte, gdy telefon jest zablokowany."],
-  "uk": ["Наступний збір", "Час, місце й відлік до наступного збору. Коли телефон заблоковано, місце приховано."]
+ "zh-Hant": {
+  "gather_name": "下一個集合",
+  "gather_desc": "下一個集合的時間、地點與倒數；鎖住時會遮住地點。",
+  "today_name": "今天行程",
+  "today_desc": "今天和明天的集合點、天氣與你的車。",
+  "roll_name": "點名狀態",
+  "roll_desc": "給領隊：點名與集合的人數、需要幫忙的人數。",
+  "lost_name": "我迷路了",
+  "call_name": "集合"
+ },
+ "zh-Hans": {
+  "gather_name": "下一个集合",
+  "gather_desc": "下一个集合的时间、地点与倒数；锁定时会遮住地点。",
+  "today_name": "今天行程",
+  "today_desc": "今天和明天的集合点、天气与你的车。",
+  "roll_name": "点名状态",
+  "roll_desc": "给领队：点名与集合的人数、需要帮忙的人数。",
+  "lost_name": "我迷路了",
+  "call_name": "集合"
+ },
+ "en": {
+  "gather_name": "Next meeting",
+  "gather_desc": "Time, place and countdown for your next meeting. The place is hidden while your phone is locked.",
+  "today_name": "Today's plan",
+  "today_desc": "Today's and tomorrow's meeting points, weather and your bus.",
+  "roll_name": "Roll call status",
+  "roll_desc": "For leaders: roll call and gather counts, and how many need help.",
+  "lost_name": "I'm lost",
+  "call_name": "Gather"
+ },
+ "ja": {
+  "gather_name": "次の集合",
+  "gather_desc": "次の集合の時間・場所・カウントダウン。ロック中は場所を隠します。",
+  "today_name": "今日の予定",
+  "today_desc": "今日と明日の集合場所、天気、乗るバス。",
+  "roll_name": "点呼の状況",
+  "roll_desc": "リーダー用：点呼と集合の人数、助けが必要な人数。",
+  "lost_name": "迷子になった",
+  "call_name": "集合"
+ },
+ "ko": {
+  "gather_name": "다음 집합",
+  "gather_desc": "다음 집합 시간, 장소, 카운트다운. 잠금 상태에서는 장소를 가립니다.",
+  "today_name": "오늘 일정",
+  "today_desc": "오늘과 내일의 집합 장소, 날씨, 내 차량.",
+  "roll_name": "출석 현황",
+  "roll_desc": "리더용: 출석과 집합 인원, 도움이 필요한 인원.",
+  "lost_name": "길을 잃었어요",
+  "call_name": "집합"
+ },
+ "ms": {
+  "gather_name": "Berkumpul seterusnya",
+  "gather_desc": "Masa, tempat dan kiraan detik untuk berkumpul seterusnya. Tempat disembunyikan semasa telefon dikunci.",
+  "today_name": "Rancangan hari ini",
+  "today_desc": "Tempat berkumpul hari ini dan esok, cuaca dan bas anda.",
+  "roll_name": "Status panggilan nama",
+  "roll_desc": "Untuk ketua: bilangan hadir dan berkumpul, dan yang perlukan bantuan.",
+  "lost_name": "Saya sesat",
+  "call_name": "Berkumpul"
+ },
+ "id": {
+  "gather_name": "Kumpul berikutnya",
+  "gather_desc": "Waktu, tempat, dan hitung mundur kumpul berikutnya. Tempat disembunyikan saat ponsel terkunci.",
+  "today_name": "Rencana hari ini",
+  "today_desc": "Titik kumpul hari ini dan besok, cuaca, dan bus Anda.",
+  "roll_name": "Status absen",
+  "roll_desc": "Untuk pemimpin: jumlah absen dan kumpul, serta yang butuh bantuan.",
+  "lost_name": "Saya tersesat",
+  "call_name": "Kumpul"
+ },
+ "vi": {
+  "gather_name": "Lần tập trung tới",
+  "gather_desc": "Giờ, địa điểm và đếm ngược lần tập trung tới. Địa điểm được ẩn khi điện thoại khóa.",
+  "today_name": "Lịch trình hôm nay",
+  "today_desc": "Điểm tập trung hôm nay và ngày mai, thời tiết và xe của bạn.",
+  "roll_name": "Tình trạng điểm danh",
+  "roll_desc": "Cho trưởng đoàn: số người điểm danh, tập trung và cần giúp.",
+  "lost_name": "Tôi bị lạc",
+  "call_name": "Tập trung"
+ },
+ "th": {
+  "gather_name": "รวมตัวครั้งถัดไป",
+  "gather_desc": "เวลา สถานที่ และนับถอยหลังการรวมตัวครั้งถัดไป ซ่อนสถานที่ขณะล็อกหน้าจอ",
+  "today_name": "แผนวันนี้",
+  "today_desc": "จุดรวมตัววันนี้และพรุ่งนี้ สภาพอากาศ และรถของคุณ",
+  "roll_name": "สถานะเช็กชื่อ",
+  "roll_desc": "สำหรับหัวหน้าทัวร์: จำนวนคนเช็กชื่อ รวมตัว และที่ต้องการความช่วยเหลือ",
+  "lost_name": "ฉันหลงทาง",
+  "call_name": "รวมตัว"
+ },
+ "pt": {
+  "gather_name": "Próximo encontro",
+  "gather_desc": "Horário, local e contagem regressiva do próximo encontro. O local fica oculto com o celular bloqueado.",
+  "today_name": "Plano de hoje",
+  "today_desc": "Pontos de encontro de hoje e amanhã, clima e seu ônibus.",
+  "roll_name": "Status da chamada",
+  "roll_desc": "Para líderes: contagem da chamada e do encontro, e quem precisa de ajuda.",
+  "lost_name": "Estou perdido",
+  "call_name": "Reunir"
+ },
+ "es": {
+  "gather_name": "Próxima reunión",
+  "gather_desc": "Hora, lugar y cuenta atrás de la próxima reunión. El lugar se oculta con el teléfono bloqueado.",
+  "today_name": "Plan de hoy",
+  "today_desc": "Puntos de encuentro de hoy y mañana, el tiempo y tu autobús.",
+  "roll_name": "Estado de la lista",
+  "roll_desc": "Para líderes: recuento de la lista y la reunión, y quién necesita ayuda.",
+  "lost_name": "Estoy perdido",
+  "call_name": "Reunir"
+ },
+ "hi": {
+  "gather_name": "अगली बार इकट्ठा",
+  "gather_desc": "अगली बार इकट्ठा होने का समय, जगह और उलटी गिनती। फ़ोन लॉक होने पर जगह छिपी रहती है।",
+  "today_name": "आज की योजना",
+  "today_desc": "आज और कल की मिलने की जगहें, मौसम और आपकी बस।",
+  "roll_name": "हाज़िरी की स्थिति",
+  "roll_desc": "लीडर के लिए: हाज़िरी और इकट्ठा होने की गिनती, और किसे मदद चाहिए।",
+  "lost_name": "मैं भटक गया",
+  "call_name": "इकट्ठा"
+ },
+ "fr": {
+  "gather_name": "Prochain rassemblement",
+  "gather_desc": "Heure, lieu et compte à rebours du prochain rassemblement. Le lieu est masqué quand le téléphone est verrouillé.",
+  "today_name": "Programme du jour",
+  "today_desc": "Points de rendez-vous d'aujourd'hui et de demain, météo et votre car.",
+  "roll_name": "État de l'appel",
+  "roll_desc": "Pour les guides : présents à l'appel et au rassemblement, et qui a besoin d'aide.",
+  "lost_name": "Je suis perdu",
+  "call_name": "Rassembler"
+ },
+ "de": {
+  "gather_name": "Nächstes Treffen",
+  "gather_desc": "Uhrzeit, Ort und Countdown für das nächste Treffen. Der Ort ist bei gesperrtem Handy verborgen.",
+  "today_name": "Heutiger Plan",
+  "today_desc": "Treffpunkte von heute und morgen, Wetter und dein Bus.",
+  "roll_name": "Anwesenheit",
+  "roll_desc": "Für die Reiseleitung: Anwesenheit beim Treffen und wer Hilfe braucht.",
+  "lost_name": "Ich habe mich verlaufen",
+  "call_name": "Sammeln"
+ },
+ "it": {
+  "gather_name": "Prossimo ritrovo",
+  "gather_desc": "Ora, luogo e conto alla rovescia del prossimo ritrovo. Il luogo è nascosto quando il telefono è bloccato.",
+  "today_name": "Programma di oggi",
+  "today_desc": "Punti di ritrovo di oggi e domani, meteo e il tuo pullman.",
+  "roll_name": "Stato dell'appello",
+  "roll_desc": "Per i capigruppo: presenti all'appello e al ritrovo, e chi ha bisogno di aiuto.",
+  "lost_name": "Mi sono perso",
+  "call_name": "Ritrovo"
+ },
+ "cs": {
+  "gather_name": "Další sraz",
+  "gather_desc": "Čas, místo a odpočet dalšího srazu. Při zamčeném telefonu je místo skryté.",
+  "today_name": "Dnešní plán",
+  "today_desc": "Místa srazu na dnes a zítra, počasí a váš autobus.",
+  "roll_name": "Stav kontroly",
+  "roll_desc": "Pro vedoucí: kolik lidí je na místě a kdo potřebuje pomoc.",
+  "lost_name": "Ztratil jsem se",
+  "call_name": "Sraz"
+ },
+ "pl": {
+  "gather_name": "Następna zbiórka",
+  "gather_desc": "Godzina, miejsce i odliczanie do następnej zbiórki. Miejsce jest ukryte, gdy telefon jest zablokowany.",
+  "today_name": "Plan na dziś",
+  "today_desc": "Miejsca zbiórki na dziś i jutro, pogoda i twój autokar.",
+  "roll_name": "Stan obecności",
+  "roll_desc": "Dla liderów: obecni na zbiórce i kto potrzebuje pomocy.",
+  "lost_name": "Zgubiłem się",
+  "call_name": "Zbiórka"
+ },
+ "uk": {
+  "gather_name": "Наступний збір",
+  "gather_desc": "Час, місце й відлік до наступного збору. Коли телефон заблоковано, місце приховано.",
+  "today_name": "План на сьогодні",
+  "today_desc": "Місця збору на сьогодні й завтра, погода й ваш автобус.",
+  "roll_name": "Стан переклички",
+  "roll_desc": "Для керівників: скільки людей на місці й кому потрібна допомога.",
+  "lost_name": "Я загубився",
+  "call_name": "Збір"
+ }
 }

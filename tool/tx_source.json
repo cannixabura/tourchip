@@ -3476,12 +3476,56 @@
 "en": "Scan your leader's QR code to join"
 },
 {
-"zh": "{time} 集合",
-"en": "Gather at {time}"
-},
-{
 "zh": "已收到",
 "en": "Got it"
+},
+{
+"zh": "已回覆",
+"en": "Answered"
+},
+{
+"zh": "沒送出，打開 App 再試",
+"en": "Not sent. Open the app and try again."
+},
+{
+"zh": "目前沒有點名",
+"en": "No roll call right now"
+},
+{
+"zh": "這個小工具給領隊用",
+"en": "This widget is for leaders"
+},
+{
+"zh": "今天行程",
+"en": "Today's plan"
+},
+{
+"zh": "今天沒有集合點",
+"en": "No meeting points today"
+},
+{
+"zh": "到了 {g.here}/{total}",
+"en": "Here {g.here}/{total}"
+},
+{
+"zh": "晚到 {g.late}",
+"en": "Late {g.late}"
+},
+{
+"zh": "{g.help} 人需要幫忙",
+"en": "{g.help} need help"
+},
+{
+"zh": "還沒回答：{nos} 號",
+"en": "No answer: No. {nos}"
+},
+{
+"zh": "新公告 · {t}",
+"en": "New announcement · {t}"
+},
+{
+"zh": "{time} 集合",
+"en": "Gather at {time}"
 },
 {
 "zh": "還沒按收到",
@@ -3500,12 +3544,12 @@
 "en": "Late {g.callLate}"
 },
 {
-"zh": "{g.help} 人需要幫忙",
-"en": "{g.help} need help"
-},
-{
 "zh": "{g.far.length} 人離隊伍太遠",
 "en": "{g.far.length} too far from the group"
+},
+{
+"zh": "降雨 {w.rain}%",
+"en": "Rain {w.rain}%"
 },
 {
 "zh": "晴",
@@ -3570,10 +3614,6 @@
 {
 "zh": "很熱，防曬、多喝水",
 "en": "Hot: sunscreen and water"
-},
-{
-"zh": "降雨 {w.rain}%",
-"en": "Rain {w.rain}%"
 },
 {
 "zh": "{at.place}一帶的預報",

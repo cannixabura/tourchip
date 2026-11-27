@@ -3,4 +3,10 @@
 <resources>
     <string name="widget_gather_name">รวมตัวครั้งถัดไป</string>
     <string name="widget_gather_desc">เวลา สถานที่ และนับถอยหลังการรวมตัวครั้งถัดไป ซ่อนสถานที่ขณะล็อกหน้าจอ</string>
+    <string name="widget_today_name">แผนวันนี้</string>
+    <string name="widget_today_desc">จุดรวมตัววันนี้และพรุ่งนี้ สภาพอากาศ และรถของคุณ</string>
+    <string name="widget_roll_name">สถานะเช็กชื่อ</string>
+    <string name="widget_roll_desc">สำหรับหัวหน้าทัวร์: จำนวนคนเช็กชื่อ รวมตัว และที่ต้องการความช่วยเหลือ</string>
+    <string name="widget_lost_name">ฉันหลงทาง</string>
+    <string name="widget_call_name">รวมตัว</string>
 </resources>

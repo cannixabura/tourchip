@@ -3,4 +3,10 @@
 <resources>
     <string name="widget_gather_name">Berkumpul seterusnya</string>
     <string name="widget_gather_desc">Masa, tempat dan kiraan detik untuk berkumpul seterusnya. Tempat disembunyikan semasa telefon dikunci.</string>
+    <string name="widget_today_name">Rancangan hari ini</string>
+    <string name="widget_today_desc">Tempat berkumpul hari ini dan esok, cuaca dan bas anda.</string>
+    <string name="widget_roll_name">Status panggilan nama</string>
+    <string name="widget_roll_desc">Untuk ketua: bilangan hadir dan berkumpul, dan yang perlukan bantuan.</string>
+    <string name="widget_lost_name">Saya sesat</string>
+    <string name="widget_call_name">Berkumpul</string>
 </resources>

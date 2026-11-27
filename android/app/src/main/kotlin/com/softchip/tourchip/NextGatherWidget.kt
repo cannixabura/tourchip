@@ -78,7 +78,7 @@ class NextGatherWidget : HomeWidgetProvider() {
 
     // 共同：先全部收起來，再依狀態打開
     for (id in listOf(R.id.w_count, R.id.w_nowtext)) v.setViewVisibility(id, View.GONE)
-    if (!strip) for (id in listOf(R.id.w_alert, R.id.w_meta, R.id.w_status)) v.setViewVisibility(id, View.GONE)
+    if (!strip) for (id in listOf(R.id.w_alert, R.id.w_meta, R.id.w_status, R.id.w_action)) v.setViewVisibility(id, View.GONE)
     if (medium) for (id in listOf(R.id.w_weather, R.id.w_next)) v.setViewVisibility(id, View.GONE)
 
     var link = "scan"
@@ -97,14 +97,20 @@ class NextGatherWidget : HomeWidgetProvider() {
           v.setViewVisibility(R.id.w_alert, View.VISIBLE)
         }
         val weather = snap?.optJSONObject("weather")
-        if (medium && weather != null) {
+        val ann = snap?.optJSONObject("ann")
+        if (medium && ann != null) {
+          v.setTextViewText(R.id.w_weather, "📣 " + ann.optString("text"))
+          v.setViewVisibility(R.id.w_weather, View.VISIBLE)
+        } else if (medium && weather != null) {
           v.setTextViewText(R.id.w_weather, weatherEmoji(weather.optString("icon")) + " " + weather.optString("text"))
           v.setViewVisibility(R.id.w_weather, View.VISIBLE)
         }
         if (cur == null) {
-          v.setTextViewText(R.id.w_title, tx("none", "No gather call right now"))
+          val rolling = snap?.optJSONObject("roll") != null && snap.optString("role") != "staff"
+          v.setTextViewText(R.id.w_title, if (rolling) tx("rolling", "Roll call") else tx("none", "No gather call right now"))
+          if (!strip) TourWidgetKit.bindAction(context, v, snap, null, R.id.w_action, R.id.w_status)
           v.setTextViewText(R.id.w_place, if (strip) (alert?.optString("text") ?: "") else "")
-          link = alert?.optString("link") ?: snap?.optString("link") ?: "itinerary"
+          link = alert?.optString("link") ?: if (rolling) "roll" else snap?.optString("link") ?: "itinerary"
         } else {
           val meta = listOf(cur.optString("day"), cur.optString("zone")).filter { it.isNotEmpty() }.joinToString(" · ")
           if (!strip && meta.isNotEmpty()) {
@@ -123,7 +129,9 @@ class NextGatherWidget : HomeWidgetProvider() {
           }
           v.setTextViewText(R.id.w_place, if (strip && alert != null) alert.optString("text") else cur.optString("place"))
           val status = cur.optJSONObject("status")
-          if (status != null && !strip) {
+          // 團員：有按鈕（收到、我到了）就顯示按鈕；按過就顯示「已收到」
+          val usedByAction = !strip && TourWidgetKit.bindAction(context, v, snap, cur, R.id.w_action, R.id.w_status)
+          if (status != null && !strip && !usedByAction) {
             val color = when (status.optString("tone")) { "ok" -> 0xFF4DE3A0.toInt(); "warn" -> 0xFFFFB547.toInt(); else -> 0xFFBAB5D6.toInt() }
             v.setTextViewText(R.id.w_status, "● " + status.optString("text"))
             v.setTextColor(R.id.w_status, color)
@@ -137,7 +145,7 @@ class NextGatherWidget : HomeWidgetProvider() {
               v.setViewVisibility(R.id.w_next, View.VISIBLE)
             }
           }
-          link = alert?.optString("link") ?: cur.optString("link", "itinerary")
+          link = alert?.optString("link") ?: if (snap?.optJSONObject("roll") != null) "roll" else cur.optString("link", "itinerary")
         }
       }
       "ended" -> {

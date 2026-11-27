@@ -3,4 +3,10 @@
 <resources>
     <string name="widget_gather_name">Prochain rassemblement</string>
     <string name="widget_gather_desc">Heure, lieu et compte à rebours du prochain rassemblement. Le lieu est masqué quand le téléphone est verrouillé.</string>
+    <string name="widget_today_name">Programme du jour</string>
+    <string name="widget_today_desc">Points de rendez-vous d\'aujourd\'hui et de demain, météo et votre car.</string>
+    <string name="widget_roll_name">État de l\'appel</string>
+    <string name="widget_roll_desc">Pour les guides : présents à l\'appel et au rassemblement, et qui a besoin d\'aide.</string>
+    <string name="widget_lost_name">Je suis perdu</string>
+    <string name="widget_call_name">Rassembler</string>
 </resources>

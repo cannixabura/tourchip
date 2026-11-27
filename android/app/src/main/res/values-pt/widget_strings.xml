@@ -3,4 +3,10 @@
 <resources>
     <string name="widget_gather_name">Próximo encontro</string>
     <string name="widget_gather_desc">Horário, local e contagem regressiva do próximo encontro. O local fica oculto com o celular bloqueado.</string>
+    <string name="widget_today_name">Plano de hoje</string>
+    <string name="widget_today_desc">Pontos de encontro de hoje e amanhã, clima e seu ônibus.</string>
+    <string name="widget_roll_name">Status da chamada</string>
+    <string name="widget_roll_desc">Para líderes: contagem da chamada e do encontro, e quem precisa de ajuda.</string>
+    <string name="widget_lost_name">Estou perdido</string>
+    <string name="widget_call_name">Reunir</string>
 </resources>

@@ -3,4 +3,10 @@
 <resources>
     <string name="widget_gather_name">Kumpul berikutnya</string>
     <string name="widget_gather_desc">Waktu, tempat, dan hitung mundur kumpul berikutnya. Tempat disembunyikan saat ponsel terkunci.</string>
+    <string name="widget_today_name">Rencana hari ini</string>
+    <string name="widget_today_desc">Titik kumpul hari ini dan besok, cuaca, dan bus Anda.</string>
+    <string name="widget_roll_name">Status absen</string>
+    <string name="widget_roll_desc">Untuk pemimpin: jumlah absen dan kumpul, serta yang butuh bantuan.</string>
+    <string name="widget_lost_name">Saya tersesat</string>
+    <string name="widget_call_name">Kumpul</string>
 </resources>
