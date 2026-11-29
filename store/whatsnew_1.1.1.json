@@ -1,0 +1,21 @@
+{
+  "_note": "1.1.1 (23) 只送 Play（Android 修正版）；iOS 維持 1.1.0 (22)",
+  "zh-Hant": "修正 Android 小工具\n- 修正加到主畫面時顯示「無法載入小工具」\n- 繁體中文手機上，小工具名稱與說明改為中文顯示",
+  "zh-Hans": "修复 Android 小组件\n- 修复添加到主屏幕时显示“无法加载小组件”\n- 繁体中文手机上的小组件名称与说明改为中文显示",
+  "en": "Android widget fixes\n- Fixed widgets showing \"Can't load widget\" on the home screen\n- Widget names and descriptions now show in Traditional Chinese on Traditional Chinese phones",
+  "ja": "Android ウィジェットの修正\n- ホーム画面で「ウィジェットを読み込めません」と表示される問題を修正\n- 繁体字中国語の端末でウィジェット名と説明が中国語で表示されるようになりました",
+  "ko": "Android 위젯 수정\n- 홈 화면에서 '위젯을 불러올 수 없음'이 표시되던 문제 수정\n- 번체 중국어 휴대폰에서 위젯 이름과 설명이 중국어로 표시돼요",
+  "ms": "Pembetulan widget Android\n- Membetulkan widget yang memaparkan \"Tidak dapat memuatkan widget\" di skrin utama\n- Nama dan penerangan widget kini dalam Cina Tradisional pada telefon Cina Tradisional",
+  "id": "Perbaikan widget Android\n- Memperbaiki widget yang menampilkan \"Tidak dapat memuat widget\" di layar utama\n- Nama dan deskripsi widget kini tampil dalam Mandarin Tradisional di ponsel berbahasa Mandarin Tradisional",
+  "vi": "Sửa tiện ích Android\n- Sửa lỗi tiện ích hiện \"Không tải được tiện ích\" trên màn hình chính\n- Tên và mô tả tiện ích nay hiển thị tiếng Trung phồn thể trên điện thoại dùng tiếng Trung phồn thể",
+  "th": "แก้ไขวิดเจ็ต Android\n- แก้ปัญหาวิดเจ็ตขึ้นว่า \"โหลดวิดเจ็ตไม่ได้\" บนหน้าจอหลัก\n- ชื่อและคำอธิบายวิดเจ็ตแสดงเป็นภาษาจีนตัวเต็มบนโทรศัพท์ที่ใช้ภาษาจีนตัวเต็ม",
+  "pt": "Correções do widget no Android\n- Corrigido o widget que mostrava \"Não é possível carregar o widget\" na tela inicial\n- Nomes e descrições do widget agora aparecem em chinês tradicional em celulares nesse idioma",
+  "es": "Correcciones del widget en Android\n- Se corrigió el widget que mostraba \"No se puede cargar el widget\" en la pantalla de inicio\n- Los nombres y descripciones del widget ahora aparecen en chino tradicional en teléfonos con ese idioma",
+  "hi": "Android विजेट सुधार\n- होम स्क्रीन पर \"विजेट लोड नहीं हो सका\" दिखने की समस्या ठीक की\n- पारंपरिक चीनी फ़ोन पर विजेट के नाम और विवरण अब चीनी में दिखते हैं",
+  "fr": "Corrections du widget Android\n- Correction du widget qui affichait « Impossible de charger le widget » sur l'écran d'accueil\n- Les noms et descriptions du widget s'affichent désormais en chinois traditionnel sur les téléphones dans cette langue",
+  "de": "Korrekturen am Android-Widget\n- Behoben: Widgets zeigten auf dem Startbildschirm „Widget kann nicht geladen werden“\n- Widget-Namen und -Beschreibungen erscheinen auf Handys mit traditionellem Chinesisch jetzt auf Chinesisch",
+  "it": "Correzioni del widget Android\n- Risolto il widget che mostrava \"Impossibile caricare il widget\" nella schermata Home\n- Nomi e descrizioni del widget ora appaiono in cinese tradizionale sui telefoni in quella lingua",
+  "cs": "Opravy widgetu pro Android\n- Opraveno zobrazování „Widget nelze načíst“ na ploše\n- Názvy a popisy widgetů se na telefonech v tradiční čínštině zobrazují čínsky",
+  "pl": "Poprawki widżetu na Androidzie\n- Naprawiono widżet, który pokazywał „Nie można załadować widżetu” na ekranie głównym\n- Nazwy i opisy widżetów wyświetlają się teraz po chińsku na telefonach z chińskim tradycyjnym",
+  "uk": "Виправлення віджета Android\n- Виправлено віджет, який показував «Не вдалося завантажити віджет» на головному екрані\n- Назви й описи віджетів тепер показуються китайською на телефонах із традиційною китайською"
+}

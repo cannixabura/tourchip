@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 由 tool/gen_widget_strings.py 產生，請改 tool/i18n/widget_strings.json -->
+<resources>
+    <string name="widget_gather_name">下一個集合</string>
+    <string name="widget_gather_desc">下一個集合的時間、地點與倒數；鎖住時會遮住地點。</string>
+    <string name="widget_today_name">今天行程</string>
+    <string name="widget_today_desc">今天和明天的集合點、天氣與你的車。</string>
+    <string name="widget_roll_name">點名狀態</string>
+    <string name="widget_roll_desc">給領隊：點名與集合的人數、需要幫忙的人數。</string>
+    <string name="widget_lost_name">我迷路了</string>
+    <string name="widget_call_name">集合</string>
+</resources>
