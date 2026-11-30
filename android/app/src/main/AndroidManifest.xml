@@ -43,13 +43,14 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
             <meta-data android:name="flutter_deeplinking_enabled" android:value="false" />
-            <!-- 入團 QR code（/g/<團代碼>）與團購券（/v/<券號>）直接打開 App -->
+            <!-- 入團 QR code（/g/<團代碼>）、團購券（/v/<券號>）、ChatGPT 開團草稿（/d/<草稿代碼>）直接打開 App -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <data android:scheme="https" android:host="tourchip.web.app" android:pathPrefix="/g/"/>
                 <data android:scheme="https" android:host="tourchip.web.app" android:pathPrefix="/v/"/>
+                <data android:scheme="https" android:host="tourchip.web.app" android:pathPrefix="/d/"/>
             </intent-filter>
         </activity>
         <!-- Don't delete the meta-data below.

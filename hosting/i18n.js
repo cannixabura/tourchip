@@ -4,6 +4,7 @@
 (function () {
   var T = {
     'zh-Hant': {
+      d_title: "用旅行團開團 · TourChip", d_h: "用<b>旅行</b>團開團", d_1: "這是在 ChatGPT 整理好的開團草稿。在手機上打開旅行團，確認後就會開團並產生入團 QR code。", d_code: "草稿代碼", d_open: "打開旅行團開團", d_2: "已經安裝 App：按上面的按鈕，或用手機相機掃 ChatGPT 團卡上的 QR code。", d_3: "還沒裝 App：按上面的下載按鈕，裝好打開就會自動帶入草稿（iPhone 詢問時請按「允許貼上」）。沒有自動帶入的話，再打開一次這個連結。", d_4: "草稿 7 天後失效，只能開一次團。",
       home_title: '旅行團 TourChip · 帶團集合點名',
       home_h: '<b>旅行</b>團',
       home_1: '掃一下入團，集合時每個人都收得到。',
@@ -24,6 +25,7 @@
       v_open: '打開旅行團使用'
     },
     'zh-Hans': {
+      d_title: "用旅行团开团 · TourChip", d_h: "用<b>旅行</b>团开团", d_1: "这是在 ChatGPT 整理好的开团草稿。在手机上打开旅行团，确认后就会开团并生成入团二维码。", d_code: "草稿代码", d_open: "打开旅行团开团", d_2: "已经安装 App：按上面的按钮，或用手机相机扫 ChatGPT 团卡上的二维码。", d_3: "还没装 App：按上面的下载按钮，装好打开就会自动带入草稿（iPhone 询问时请按“允许粘贴”）。没有自动带入的话，再打开一次这个链接。", d_4: "草稿 7 天后失效，只能开一次团。",
       home_title: '旅行团 TourChip · 带团集合点名',
       home_h: '<b>旅行</b>团',
       home_1: '扫一下入团，集合时每个人都收得到。',
@@ -44,6 +46,7 @@
       v_open: '打开旅行团使用'
     },
     en: {
+      d_title: "Create your group · TourChip", d_h: "Create your <b>Tour</b>Chip group", d_1: "This is a group draft prepared in ChatGPT. Open TourChip on your phone and confirm to create the group and its join QR code.", d_code: "Draft code", d_open: "Open TourChip to create", d_2: "Already installed? Tap the button above, or scan the QR code on the ChatGPT card with your phone camera.", d_3: "No app yet? Tap a download button above. Open the app after installing and the draft loads automatically (on iPhone, tap \"Allow Paste\"). If it doesn't, open this link again.", d_4: "Drafts expire after 7 days and can create one group.",
       home_title: 'TourChip · Meetups and roll calls for group trips',
       home_h: '<b>Tour</b>Chip',
       home_1: 'Scan to join. Everyone hears the meetup call.',
@@ -64,6 +67,7 @@
       v_open: 'Open TourChip to use it'
     },
     ja: {
+      d_title: "グループを作成 · TourChip", d_h: "<b>Tour</b>Chip でグループ作成", d_1: "ChatGPT で作ったグループの下書きです。スマホで TourChip を開いて確認すると、グループと参加用 QR コードが作成されます。", d_code: "下書きコード", d_open: "TourChip を開いて作成", d_2: "インストール済みなら、上のボタンをタップするか、ChatGPT のカードの QR コードをカメラでスキャンしてください。", d_3: "アプリをまだ入れていない方：上のボタンからダウンロードして開くと、下書きが自動で読み込まれます（iPhone では「ペーストを許可」をタップ）。読み込まれない場合は、このリンクをもう一度開いてください。", d_4: "下書きは 7 日で失効し、作成できるグループは 1 つです。",
       home_title: 'TourChip · 団体旅行の集合と点呼',
       home_h: '<b>Tour</b>Chip',
       home_1: 'スキャンで参加、集合は全員に届く。',
@@ -84,6 +88,7 @@
       v_open: 'TourChip を開いて使う'
     },
     ko: {
+      d_title: "그룹 만들기 · TourChip", d_h: "<b>Tour</b>Chip 그룹 만들기", d_1: "ChatGPT에서 만든 그룹 초안이에요. 휴대폰에서 TourChip을 열고 확인하면 그룹과 참가 QR 코드가 만들어져요.", d_code: "초안 코드", d_open: "TourChip 열고 만들기", d_2: "이미 설치했다면 위 버튼을 누르거나 ChatGPT 카드의 QR 코드를 카메라로 스캔하세요.", d_3: "아직 앱이 없나요? 위의 다운로드 버튼을 누르고 설치한 앱을 열면 초안이 자동으로 불러와져요(iPhone에서는 \"붙여넣기 허용\"을 눌러 주세요). 안 되면 이 링크를 다시 여세요.", d_4: "초안은 7일 후 만료되며 그룹은 하나만 만들 수 있어요.",
       home_title: 'TourChip · 단체 여행 집합과 출석 확인',
       home_h: '<b>Tour</b>Chip',
       home_1: '스캔으로 참가, 집합 알림은 모두에게.',
@@ -104,6 +109,7 @@
       v_open: 'TourChip 열고 사용'
     },
     ms: {
+      d_title: "Cipta kumpulan · TourChip", d_h: "Cipta kumpulan <b>Tour</b>Chip", d_1: "Ini draf kumpulan yang disediakan dalam ChatGPT. Buka TourChip di telefon dan sahkan untuk mencipta kumpulan serta kod QR sertainya.", d_code: "Kod draf", d_open: "Buka TourChip untuk cipta", d_2: "Sudah dipasang? Ketik butang di atas, atau imbas kod QR pada kad ChatGPT dengan kamera telefon.", d_3: "Belum ada aplikasi? Ketik butang muat turun di atas. Buka aplikasi selepas dipasang dan draf dimuatkan secara automatik (di iPhone, ketik \"Benarkan Tampal\"). Jika tidak, buka pautan ini sekali lagi.", d_4: "Draf tamat selepas 7 hari dan hanya boleh mencipta satu kumpulan.",
       home_title: 'TourChip · Berkumpul dan panggilan nama untuk lawatan berkumpulan',
       home_h: '<b>Tour</b>Chip',
       home_1: 'Imbas untuk sertai. Semua orang dengar panggilan berkumpul.',
@@ -124,6 +130,7 @@
       v_open: 'Buka TourChip untuk guna'
     },
     id: {
+      d_title: "Buat grup · TourChip", d_h: "Buat grup <b>Tour</b>Chip", d_1: "Ini draf grup yang disiapkan di ChatGPT. Buka TourChip di ponsel dan konfirmasi untuk membuat grup beserta kode QR bergabungnya.", d_code: "Kode draf", d_open: "Buka TourChip untuk membuat", d_2: "Sudah terpasang? Ketuk tombol di atas, atau pindai kode QR di kartu ChatGPT dengan kamera ponsel.", d_3: "Belum punya aplikasinya? Ketuk tombol unduh di atas. Buka aplikasi setelah terpasang dan draf termuat otomatis (di iPhone, ketuk \"Izinkan Tempel\"). Kalau tidak, buka tautan ini sekali lagi.", d_4: "Draf kedaluwarsa setelah 7 hari dan hanya bisa membuat satu grup.",
       home_title: 'TourChip · Kumpul dan absen untuk perjalanan grup',
       home_h: '<b>Tour</b>Chip',
       home_1: 'Pindai untuk bergabung. Semua dengar panggilan kumpul.',
@@ -144,6 +151,7 @@
       v_open: 'Buka TourChip untuk memakai'
     },
     vi: {
+      d_title: "Tạo đoàn · TourChip", d_h: "Tạo đoàn <b>Tour</b>Chip", d_1: "Đây là bản nháp đoàn được chuẩn bị trong ChatGPT. Mở TourChip trên điện thoại và xác nhận để tạo đoàn cùng mã QR tham gia.", d_code: "Mã bản nháp", d_open: "Mở TourChip để tạo", d_2: "Đã cài ứng dụng? Chạm nút ở trên, hoặc quét mã QR trên thẻ ChatGPT bằng camera điện thoại.", d_3: "Chưa có ứng dụng? Chạm nút tải về ở trên. Cài xong mở ứng dụng là bản nháp tự được nạp (trên iPhone, chạm \"Cho phép dán\"). Nếu chưa được, hãy mở lại liên kết này.", d_4: "Bản nháp hết hạn sau 7 ngày và chỉ tạo được một đoàn.",
       home_title: 'TourChip · Tập trung và điểm danh cho chuyến đi đoàn',
       home_h: '<b>Tour</b>Chip',
       home_1: 'Quét để tham gia. Ai cũng nghe lời gọi tập trung.',
@@ -164,6 +172,7 @@
       v_open: 'Mở TourChip để dùng'
     },
     th: {
+      d_title: "สร้างกลุ่ม · TourChip", d_h: "สร้างกลุ่ม <b>Tour</b>Chip", d_1: "นี่คือฉบับร่างกลุ่มที่เตรียมไว้ใน ChatGPT เปิด TourChip บนโทรศัพท์แล้วยืนยันเพื่อสร้างกลุ่มและ QR code สำหรับเข้าร่วม", d_code: "รหัสฉบับร่าง", d_open: "เปิด TourChip เพื่อสร้าง", d_2: "ติดตั้งแอปแล้ว? แตะปุ่มด้านบน หรือสแกน QR code บนการ์ดใน ChatGPT ด้วยกล้องโทรศัพท์", d_3: "ยังไม่มีแอป? แตะปุ่มดาวน์โหลดด้านบน ติดตั้งแล้วเปิดแอป ฉบับร่างจะโหลดให้อัตโนมัติ (บน iPhone ให้แตะ \"อนุญาตให้วาง\") ถ้าไม่โหลด ให้เปิดลิงก์นี้อีกครั้ง", d_4: "ฉบับร่างหมดอายุใน 7 วัน และสร้างกลุ่มได้หนึ่งกลุ่ม",
       home_title: 'TourChip · รวมตัวและเช็กชื่อสำหรับทริปกลุ่ม',
       home_h: '<b>Tour</b>Chip',
       home_1: 'สแกนเพื่อเข้าร่วม ทุกคนได้ยินการเรียกรวมตัว',
@@ -184,6 +193,7 @@
       v_open: 'เปิด TourChip เพื่อใช้'
     },
     pt: {
+      d_title: "Criar grupo · TourChip", d_h: "Crie seu grupo no <b>Tour</b>Chip", d_1: "Este é um rascunho de grupo preparado no ChatGPT. Abra o TourChip no celular e confirme para criar o grupo e o QR code de entrada.", d_code: "Código do rascunho", d_open: "Abrir o TourChip para criar", d_2: "Já tem o app? Toque no botão acima ou escaneie o QR code do cartão do ChatGPT com a câmera.", d_3: "Ainda não tem o app? Toque em um botão de download acima. Abra o app depois de instalar e o rascunho carrega automaticamente (no iPhone, toque em “Permitir Colar”). Se não carregar, abra este link de novo.", d_4: "Rascunhos expiram em 7 dias e criam um único grupo.",
       home_title: 'TourChip · Encontros e chamadas para viagens em grupo',
       home_h: '<b>Tour</b>Chip',
       home_1: 'Escaneie para entrar. Todos ouvem a convocação.',
@@ -212,6 +222,7 @@
       v_open: 'Abrir o TourChip para usar'
     },
     es: {
+      d_title: "Crear grupo · TourChip", d_h: "Crea tu grupo en <b>Tour</b>Chip", d_1: "Este es un borrador de grupo preparado en ChatGPT. Abre TourChip en el móvil y confirma para crear el grupo y su código QR para unirse.", d_code: "Código del borrador", d_open: "Abrir TourChip para crear", d_2: "¿Ya tienes la app? Toca el botón de arriba o escanea con la cámara el código QR de la tarjeta de ChatGPT.", d_3: "¿Aún no tienes la app? Toca un botón de descarga arriba. Abre la app después de instalarla y el borrador se carga solo (en iPhone, toca «Permitir pegar»). Si no, vuelve a abrir este enlace.", d_4: "Los borradores caducan a los 7 días y crean un solo grupo.",
       home_title: 'TourChip · Reuniones y pase de lista para viajes en grupo',
       home_h: '<b>Tour</b>Chip',
       home_1: 'Escanea para unirte. Todos oyen la llamada de reunión.',
@@ -240,6 +251,7 @@
       v_open: 'Abrir TourChip para usarlo'
     },
     hi: {
+      d_title: "ग्रुप बनाएँ · TourChip", d_h: "<b>Tour</b>Chip ग्रुप बनाएँ", d_1: "यह ChatGPT में तैयार किया गया ग्रुप ड्राफ़्ट है। फ़ोन पर TourChip खोलें और पुष्टि करें, ग्रुप और जुड़ने का QR कोड बन जाएगा।", d_code: "ड्राफ़्ट कोड", d_open: "बनाने के लिए TourChip खोलें", d_2: "ऐप पहले से है? ऊपर का बटन दबाएँ, या ChatGPT कार्ड का QR कोड फ़ोन के कैमरे से स्कैन करें।", d_3: "ऐप नहीं है? ऊपर डाउनलोड बटन दबाएँ। इंस्टॉल करके ऐप खोलें, ड्राफ़्ट अपने-आप लोड हो जाएगा (iPhone पर \"पेस्ट की अनुमति दें\" दबाएँ)। न हो तो यह लिंक फिर से खोलें।", d_4: "ड्राफ़्ट 7 दिन में समाप्त होता है और उससे एक ही ग्रुप बनता है।",
       home_title: 'TourChip · ग्रुप यात्राओं के लिए इकट्ठा होना और हाज़िरी',
       home_h: '<b>Tour</b>Chip',
       home_1: 'स्कैन करके जुड़ें। इकट्ठा होने की कॉल सबको सुनाई देती है।',
@@ -268,6 +280,7 @@
       v_open: 'इस्तेमाल करने के लिए TourChip खोलें'
     },
     fr: {
+      d_title: "Créer le groupe · TourChip", d_h: "Créez votre groupe <b>Tour</b>Chip", d_1: "Voici un brouillon de groupe préparé dans ChatGPT. Ouvrez TourChip sur votre téléphone et confirmez pour créer le groupe et son QR code d'accès.", d_code: "Code du brouillon", d_open: "Ouvrir TourChip pour créer", d_2: "Déjà installée ? Touchez le bouton ci-dessus ou scannez le QR code de la carte ChatGPT avec l'appareil photo.", d_3: "Pas encore l'app ? Touchez un bouton de téléchargement ci-dessus. Ouvrez l'app après l'installation et le brouillon se charge automatiquement (sur iPhone, touchez « Autoriser le collage »). Sinon, rouvrez ce lien.", d_4: "Les brouillons expirent après 7 jours et ne créent qu'un seul groupe.",
       home_title: 'TourChip · Rassemblements et appels pour les voyages de groupe',
       home_h: '<b>Tour</b>Chip',
       home_1: 'Scannez pour rejoindre. Tout le monde entend l\'appel au rassemblement.',
@@ -296,6 +309,7 @@
       v_open: 'Ouvrir TourChip pour l\'utiliser'
     },
     de: {
+      d_title: "Gruppe erstellen · TourChip", d_h: "Erstelle deine <b>Tour</b>Chip-Gruppe", d_1: "Dies ist ein in ChatGPT vorbereiteter Gruppenentwurf. Öffne TourChip auf deinem Handy und bestätige, um die Gruppe und ihren Beitritts-QR-Code zu erstellen.", d_code: "Entwurfscode", d_open: "TourChip öffnen und erstellen", d_2: "Schon installiert? Tippe auf den Button oben oder scanne den QR-Code auf der ChatGPT-Karte mit der Kamera.", d_3: "Noch keine App? Tippe oben auf einen Download-Button. Öffne die App nach der Installation, dann wird der Entwurf automatisch geladen (auf dem iPhone „Einsetzen erlauben“ tippen). Falls nicht, öffne diesen Link erneut.", d_4: "Entwürfe verfallen nach 7 Tagen und ergeben genau eine Gruppe.",
       home_title: 'TourChip · Sammeln und Durchzählen für Gruppenreisen',
       home_h: '<b>Tour</b>Chip',
       home_1: 'Scannen und beitreten. Alle hören den Sammelruf.',
@@ -324,6 +338,7 @@
       v_open: 'TourChip öffnen und einlösen'
     },
     it: {
+      d_title: "Crea il gruppo · TourChip", d_h: "Crea il tuo gruppo <b>Tour</b>Chip", d_1: "Questa è una bozza di gruppo preparata in ChatGPT. Apri TourChip sul telefono e conferma per creare il gruppo e il suo QR code per entrare.", d_code: "Codice bozza", d_open: "Apri TourChip per creare", d_2: "App già installata? Tocca il pulsante qui sopra o scansiona con la fotocamera il QR code della scheda ChatGPT.", d_3: "Non hai ancora l'app? Tocca un pulsante di download qui sopra. Apri l'app dopo l'installazione e la bozza si carica da sola (su iPhone tocca «Consenti incolla»). Altrimenti riapri questo link.", d_4: "Le bozze scadono dopo 7 giorni e creano un solo gruppo.",
       home_title: 'TourChip · Ritrovi e appelli per i viaggi di gruppo',
       home_h: '<b>Tour</b>Chip',
       home_1: 'Scansiona per entrare. Tutti sentono la chiamata di ritrovo.',
@@ -352,6 +367,7 @@
       v_open: 'Apri TourChip per usarlo'
     },
     cs: {
+      d_title: "Vytvořit skupinu · TourChip", d_h: "Vytvořte skupinu <b>Tour</b>Chip", d_1: "Toto je koncept skupiny připravený v ChatGPT. Otevřete TourChip v telefonu a potvrďte – vytvoří se skupina a QR kód pro připojení.", d_code: "Kód konceptu", d_open: "Otevřít TourChip a vytvořit", d_2: "Aplikaci už máte? Klepněte na tlačítko výše nebo naskenujte fotoaparátem QR kód z karty v ChatGPT.", d_3: "Aplikaci ještě nemáte? Klepněte na tlačítko pro stažení výše. Po instalaci aplikaci otevřete a koncept se načte automaticky (na iPhonu klepněte na „Povolit vložení“). Pokud ne, otevřete tento odkaz znovu.", d_4: "Koncepty vyprší po 7 dnech a lze z nich vytvořit jen jednu skupinu.",
       home_title: 'TourChip · Srazy a prezence pro skupinové zájezdy',
       home_h: '<b>Tour</b>Chip',
       home_1: 'Naskenujte a připojte se. Svolání na sraz uslyší každý.',
@@ -380,6 +396,7 @@
       v_open: 'Otevřít TourChip a použít'
     },
     pl: {
+      d_title: "Utwórz grupę · TourChip", d_h: "Utwórz grupę <b>Tour</b>Chip", d_1: "To szkic grupy przygotowany w ChatGPT. Otwórz TourChip w telefonie i potwierdź, aby utworzyć grupę i jej kod QR do dołączenia.", d_code: "Kod szkicu", d_open: "Otwórz TourChip, aby utworzyć", d_2: "Masz już aplikację? Dotknij przycisku powyżej lub zeskanuj aparatem kod QR z karty w ChatGPT.", d_3: "Nie masz jeszcze aplikacji? Dotknij przycisku pobierania powyżej. Po instalacji otwórz aplikację, a szkic wczyta się automatycznie (na iPhonie dotknij „Zezwól na wklejanie”). Jeśli nie, otwórz ten link ponownie.", d_4: "Szkice wygasają po 7 dniach i tworzą tylko jedną grupę.",
       home_title: 'TourChip · Zbiórki i sprawdzanie obecności na wycieczkach grupowych',
       home_h: '<b>Tour</b>Chip',
       home_1: 'Zeskanuj i dołącz. Każdy usłyszy zbiórkę.',
@@ -408,6 +425,7 @@
       v_open: 'Otwórz TourChip, żeby go użyć'
     },
     uk: {
+      d_title: "Створити групу · TourChip", d_h: "Створіть групу <b>Tour</b>Chip", d_1: "Це чернетка групи, підготовлена в ChatGPT. Відкрийте TourChip на телефоні й підтвердьте — буде створено групу та QR-код для приєднання.", d_code: "Код чернетки", d_open: "Відкрити TourChip і створити", d_2: "Застосунок уже є? Натисніть кнопку вище або відскануйте камерою QR-код із картки в ChatGPT.", d_3: "Ще немає застосунку? Натисніть кнопку завантаження вище. Після встановлення відкрийте застосунок — чернетка завантажиться автоматично (на iPhone натисніть «Дозволити вставлення»). Якщо ні, відкрийте це посилання ще раз.", d_4: "Чернетки діють 7 днів, з однієї можна створити лише одну групу.",
       home_title: 'TourChip · Збори й переклички для групових подорожей',
       home_h: '<b>Tour</b>Chip',
       home_1: 'Скануйте, щоб приєднатися. Сигнал збору почують усі.',
