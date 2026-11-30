@@ -145,7 +145,7 @@ ChatGPT ──MCP (Streamable HTTP)──▶ Cloud Function tourMcp  ──▶ R
 - [x] 已裝 App 的手機掃團卡 QR → 開團畫面帶入草稿 → 開團 → 行程表、每日資訊都在 → QR 畫面
 - [x]（iPhone）沒裝 App 的手機 → `/d/` 頁 → 下載 → 第一次打開自動帶入草稿（iPhone 剪貼簿、Android referrer）
 - [ ] 同一份草稿第二次認領 → 顯示已使用；7 天後 → 顯示已失效
-- [ ] 英文、日文對話 → 團卡用對應語言
+- [x] 英文、日文對話 → 團卡用對應語言
 - [ ] 城市低語的低語團照常運作（開團、入團、集合）
 
 2026-11-30 實測紀錄（tourMcp 已部署、iPhone 裝 1.1.1 (23) 開發版）：
@@ -153,7 +153,8 @@ ChatGPT ──MCP (Streamable HTTP)──▶ Cloud Function tourMcp  ──▶ R
 - 台北東京三日團：台灣／日本時間標籤、解散 12/22 23:59（日本時間）、QR 都對；iPhone 掃 QR → 帶入 → 開團成功，伺服器草稿變 claimed。
 - 英文對話：團卡英文；夾 2 人姓名電話時 ChatGPT 自己沒送進草稿、提示用艾婭匯入（伺服器草稿確認沒有個資）；「Day 2 改 09:30」→ update_tour_draft → 團卡與伺服器都更新。
 - 沒裝 App 的 iPhone：刪掉 App → Safari 開 /d/EJB2XBUNBQ（只顯示 App Store）→ 按 App Store（複製連結）→ 裝開發版代替下載 → 第一次打開允許貼上 → 自動帶出開團畫面（團名、日期、09:30 都對）。
-- 還沒測：Android 的 Play referrer（要上架後）、第二次掃描的 App 提示、7 天失效、日文、低語團回歸。
+- 日文對話（京都紅葉ツアー 4 日）：團卡全日文、每日資訊與飯店正確；時區標籤原本是「JST」（Intl shortGeneric 在日文給縮寫）→ 後端 83dcf96 改成縮寫時用完整名稱（日本標準時）。
+- 還沒測：Android 的 Play referrer（要上架後）、第二次掃描的 App 提示、7 天失效、低語團回歸。
 
 ---
 
