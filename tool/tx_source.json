@@ -956,8 +956,16 @@
 "en": "Add"
 },
 {
+"zh": "已從草稿帶入 {got['stops'] ?? 0} 個集合點、{got['days'] ?? 0} 天每日資訊",
+"en": "Added {got['stops'] ?? 0} meeting points and {got['days'] ?? 0} day cards from the draft"
+},
+{
 "zh": "開一個團",
 "en": "Start a group"
+},
+{
+"zh": "從草稿開團",
+"en": "Create from draft"
 },
 {
 "zh": "團名（20 字內）",
@@ -990,6 +998,22 @@
 {
 "zh": "開團，產生 QR code",
 "en": "Create and show QR code"
+},
+{
+"zh": "ChatGPT 草稿的行程（開團時一起帶入）",
+"en": "Itinerary from the ChatGPT draft (added when you create)"
+},
+{
+"zh": "草稿裡沒有集合點",
+"en": "No meeting points in this draft"
+},
+{
+"zh": "有 {sh.dropped} 筆超出行程天數，不會帶入。",
+"en": "{sh.dropped} item(s) fall outside the trip and won't be added."
+},
+{
+"zh": "改出發日的話，集合點會依第幾天跟著平移。開團後可以在行程表修改。",
+"en": "If you change the start date, meeting points move with it by day. You can edit the itinerary after creating."
 },
 {
 "zh": "出發日",
@@ -1914,6 +1938,10 @@
 {
 "zh": "這一團已升級，最多 100 人。",
 "en": "Upgraded. Up to 100 people."
+},
+{
+"zh": "你已經在一個團裡了，先退出或解散那一團，再用這份草稿開團。",
+"en": "You are already in a group. Leave or end it first, then create a group from this draft."
 },
 {
 "zh": "已加入「{g?.name ?? ''}」，你是 {g?.myNo ?? 0} 號",
@@ -3426,6 +3454,14 @@
 {
 "zh": "這個投票已經結束了。",
 "en": "This poll is closed."
+},
+{
+"zh": "找不到這份開團草稿，或已經超過 7 天失效了。請在 ChatGPT 重新建立。",
+"en": "This group draft was not found or has expired (7 days). Create a new one in ChatGPT."
+},
+{
+"zh": "這份開團草稿已經開過團了。",
+"en": "This group draft has already been used."
 },
 {
 "zh": "找不到這張團購券。",

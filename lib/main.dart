@@ -228,13 +228,13 @@ class _RootGateState extends State<RootGate> with WidgetsBindingObserver {
     });
   }
 
-  /// QR code、分享連結：https://tourchip.web.app/g/<團代碼>?v=<版本>、/v/<團購券>
+  /// QR code、分享連結：https://tourchip.web.app/g/<團代碼>?v=<版本>、/v/<團購券>、/d/<草稿代碼>（ChatGPT 開團草稿）
   void _listenLinks() {
     final links = AppLinks();
     void handle(Uri? uri) {
       final link = uri == null ? null : parseTourLink(uri.toString());
       if (link == null || !mounted) return;
-      openTourLink(context, link);
+      _openLink(link);
     }
     links.getInitialLink().then((uri) async {
       if (uri != null) {
@@ -249,9 +249,21 @@ class _RootGateState extends State<RootGate> with WidgetsBindingObserver {
         await Future.delayed(const Duration(milliseconds: 300));
       }
       if (!mounted || TourService.current.value != null) return;
-      openTourLink(context, link);
+      _openLink(link);
     }).catchError((_) {});
     _linkSub = links.uriLinkStream.listen(handle, onError: (_) {});
+  }
+
+  /// 開團草稿會打開開團畫面：先略過導覽，開完團回到團的地圖（不是回到導覽）
+  Future<void> _openLink(TourLink link) async {
+    if (link is DraftLink) {
+      if (!_introDone) setState(() => _introDone = true);
+      for (var i = 0; i < 30 && !TourService.loaded.value; i++) {
+        await Future.delayed(const Duration(milliseconds: 300));
+      }
+      if (!mounted) return;
+    }
+    await openTourLink(context, link);
   }
 
   /// 點了主畫面／鎖定畫面的小工具：tourchip://widget/<目標>

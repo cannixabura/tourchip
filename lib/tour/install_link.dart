@@ -8,8 +8,8 @@ import 'service.dart';
 
 /// 還沒裝 App 的人掃了入團 QR code → 入團網頁 → 商店下載。裝好第一次打開時，
 /// 找回他剛剛掃的那個入團連結，自動入團（不用再掃一次）：
-/// - Android：入團網頁的 Google Play 連結帶 referrer（tg=<團代碼>&v=<版本>），用 Play 安裝來源讀回來
-/// - iOS：入團網頁按「App Store 下載」時把入團連結複製到剪貼簿，這裡讀一次（系統會問一次能不能貼上）
+/// - Android：入團網頁的 Google Play 連結帶 referrer（tg=<團代碼>&v=<版本>；ChatGPT 開團草稿頁是 td=<草稿代碼>），用 Play 安裝來源讀回來
+/// - iOS：入團網頁（或開團草稿頁）按「App Store 下載」時把連結複製到剪貼簿，這裡讀一次（系統會問一次能不能貼上）
 /// 只在新安裝後第一次打開時看一次；舊版升級上來的不看（避免無緣無故跳出貼上詢問）。
 const _checkedKey = 'install_link_checked';
 
@@ -21,8 +21,8 @@ Future<void> markInstallLinkChecked() async {
   try { await (await SharedPreferences.getInstance()).setBool(_checkedKey, true); } catch (_) {}
 }
 
-/// 新安裝後第一次打開：回傳入團連結（沒有就回傳 null）。之後每次呼叫都回傳 null。
-Future<JoinLink?> takeInstallLink() async {
+/// 新安裝後第一次打開：回傳入團連結或開團草稿連結（沒有就回傳 null）。之後每次呼叫都回傳 null。
+Future<TourLink?> takeInstallLink() async {
   try {
     final prefs = await SharedPreferences.getInstance();
     if (prefs.getBool(_checkedKey) == true) return null;
@@ -31,18 +31,30 @@ Future<JoinLink?> takeInstallLink() async {
     if (upgraded) return null;
     if (Platform.isAndroid) {
       final details = await PlayInstallReferrer.installReferrer;
-      return joinLinkFromReferrer(details.installReferrer);
+      return linkFromReferrer(details.installReferrer);
     }
     if (Platform.isIOS) {
       if (!await Clipboard.hasStrings()) return null;
       final text = (await Clipboard.getData(Clipboard.kTextPlain))?.text;
       final link = text == null ? null : parseTourLink(text);
-      if (link is! JoinLink) return null;
+      if (link is! JoinLink && link is! DraftLink) return null;
       await Clipboard.setData(const ClipboardData(text: '')); // 用過就清掉，不留在剪貼簿
       return link;
     }
   } catch (_) {}
   return null;
+}
+
+/// Google Play 安裝來源：入團「tg=ABCDEFGH&v=2」或 ChatGPT 開團草稿「td=ABCDEFGHJK」
+TourLink? linkFromReferrer(String? referrer) {
+  if (referrer == null || referrer.isEmpty) return null;
+  final asLink = parseTourLink(referrer);
+  if (asLink is DraftLink) return asLink;
+  try {
+    final code = (Uri.splitQueryString(referrer)['td'] ?? '').toUpperCase();
+    if (RegExp(r'^[A-HJ-NP-Z2-9]{10}$').hasMatch(code)) return DraftLink(code);
+  } catch (_) {}
+  return joinLinkFromReferrer(referrer);
 }
 
 /// Google Play 安裝來源：「tg=ABCDEFGH&v=2」（也接受直接放整個入團連結）

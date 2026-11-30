@@ -3,10 +3,12 @@ import 'package:flutter/services.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../l10n.dart';
+import '../tour/draft.dart';
 import '../tour/service.dart';
 import '../ui/night.dart';
+import 'create_screen.dart';
 
-/// 打開入團連結或團購券連結（掃 QR code、點分享連結都走這裡）
+/// 打開入團連結、團購券連結或 ChatGPT 開團草稿（掃 QR code、點分享連結都走這裡）
 Future<void> openTourLink(BuildContext context, TourLink link) async {
   switch (link) {
     case JoinLink(:final code, :final version):
@@ -25,6 +27,19 @@ Future<void> openTourLink(BuildContext context, TourLink link) async {
       final done = r['kind'] == 'days' ? tx('這一團多了 7 天。', 'Added 7 days to this group.') : tx('這一團已升級，最多 100 人。', 'Upgraded. Up to 100 people.');
       showGlassToast(context, r['success'] == true ? done : tourError('${r['code']}'),
           danger: r['success'] != true, icon: r['success'] == true ? Icons.workspace_premium_outlined : Icons.error_outline);
+    case DraftLink(:final code):
+      // 已經在團裡：比照入團連結，先退出那一團才能開新的團
+      if (TourService.current.value != null) {
+        showGlassToast(context, tx('你已經在一個團裡了，先退出或解散那一團，再用這份草稿開團。', 'You are already in a group. Leave or end it first, then create a group from this draft.'), danger: true, icon: Icons.info_outline);
+        return;
+      }
+      final r = await TourService.call('draft_get', {'code': code}, false);
+      if (!context.mounted) return;
+      if (r['success'] != true || r['draft'] is! Map) {
+        showGlassToast(context, tourError('${r['code']}'), danger: true, icon: Icons.error_outline);
+        return;
+      }
+      await Navigator.of(context).push(MaterialPageRoute(builder: (_) => CreateScreen(draft: TourDraft.fromJson(r['draft'] as Map))));
   }
 }
 

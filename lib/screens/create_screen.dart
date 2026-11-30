@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../l10n.dart';
+import '../tour/draft.dart';
 import '../tour/model.dart';
 import '../tour/service.dart';
 import '../tour/zones.dart';
@@ -9,8 +10,10 @@ import 'join.dart';
 import 'qr_screen.dart';
 
 /// 開團設定：團名、團色、出發日、行程天數、分組。共同團主在開團後從名單邀請。設計稿：開團設定
+/// [draft]：從 ChatGPT 開團草稿（/d/<代碼>）打開時帶入團名、日期、分組，下方預覽集合點與每日資訊，開團時一起套用
 class CreateScreen extends StatefulWidget {
-  const CreateScreen({super.key});
+  final TourDraft? draft;
+  const CreateScreen({super.key, this.draft});
   @override
   State<CreateScreen> createState() => _CreateScreenState();
 }
@@ -22,6 +25,22 @@ class _CreateScreenState extends State<CreateScreen> {
   DateTime _start = DateTime.now();
   final List<String> _subs = [];
   bool _busy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final d = widget.draft;
+    if (d != null) {
+      _name.text = d.name;
+      final today = DateTime.now();
+      final t0 = DateTime(today.year, today.month, today.day);
+      final s0 = d.startDate;
+      // 草稿的出發日已經過了（例如在 ChatGPT 做好後隔幾天才開）：從今天開始，集合點跟著平移
+      _start = s0 == null || s0.isBefore(t0) ? t0 : s0;
+      _days = d.days.clamp(1, TripFields.maxDays);
+      _subs.addAll(d.subs.take(6));
+    }
+  }
 
   @override
   void dispose() {
@@ -48,10 +67,15 @@ class _CreateScreenState extends State<CreateScreen> {
 
   Future<void> _create() async {
     setState(() => _busy = true);
-    final r = await TourService.call('create', {'name': _name.text, 'color': _color, 'days': _days, 'start': _ymd(_start), 'tz': deviceTz, 'subs': _subs});
+    final draft = widget.draft;
+    final r = await TourService.call('create', {'name': _name.text, 'color': _color, 'days': _days, 'start': _ymd(_start), 'tz': deviceTz, 'subs': _subs, if (draft != null) 'draft': draft.code});
     if (!mounted) return;
     setState(() => _busy = false);
     if (r['success'] == true) {
+      final got = r['draft'];
+      if (got is Map) {
+        showGlassToast(context, tx('已從草稿帶入 ${got['stops'] ?? 0} 個集合點、${got['days'] ?? 0} 天每日資訊', 'Added ${got['stops'] ?? 0} meeting points and ${got['days'] ?? 0} day cards from the draft'), icon: Icons.auto_awesome_outlined);
+      }
       // 回到團的地圖，接著直接打開入團 QR code（按鈕寫的是「開團，產生 QR code」）
       final nav = Navigator.of(context);
       nav.popUntil((route) => route.isFirst);
@@ -65,7 +89,7 @@ class _CreateScreenState extends State<CreateScreen> {
   Widget build(BuildContext context) {
     Widget label(String s) => Padding(padding: const EdgeInsets.only(bottom: Night.space2), child: Text(s, style: Night.caption.copyWith(color: Night.inkMuted)));
     return Scaffold(
-      appBar: AppBar(backgroundColor: Night.night900, foregroundColor: Night.ink, title: Text(tx('開一個團', 'Start a group'), style: Night.title)),
+      appBar: AppBar(backgroundColor: Night.night900, foregroundColor: Night.ink, title: Text(widget.draft == null ? tx('開一個團', 'Start a group') : tx('從草稿開團', 'Create from draft'), style: Night.title)),
       body: SafeArea(
         child: Column(children: [
           Expanded(
@@ -105,6 +129,10 @@ class _CreateScreenState extends State<CreateScreen> {
               ]),
               const SizedBox(height: Night.space2),
               Text(tx('例如 1 號車、2 號車。集合、點名、公告可以只發給其中一組。', 'e.g. Bus 1, Bus 2. Gather, roll call and notices can go to one sub-group.'), style: Night.caption),
+              if (widget.draft != null) ...[
+                const SizedBox(height: Night.space6),
+                _DraftPreview(draft: widget.draft!, start: _start, days: _days, subs: _subs),
+              ],
             ]),
           ),
           Padding(
@@ -117,6 +145,69 @@ class _CreateScreenState extends State<CreateScreen> {
           ),
         ]),
       ),
+    );
+  }
+}
+
+/// 草稿的集合點與每日資訊預覽（依目前選的出發日、天數平移；開團時全部套用）
+class _DraftPreview extends StatelessWidget {
+  final TourDraft draft;
+  final DateTime start;
+  final int days;
+  final List<String> subs;
+  const _DraftPreview({required this.draft, required this.start, required this.days, required this.subs});
+
+  @override
+  Widget build(BuildContext context) {
+    final sh = draft.shifted(start, days);
+    String d(DateTime t) => md(msAt('UTC', t.year, t.month, t.day, 12, 0), 'UTC');
+    final rows = <Widget>[];
+    DateTime? last;
+    for (final (s, t) in sh.stops) {
+      final first = last == null || last.year != t.year || last.month != t.month || last.day != t.day;
+      last = t;
+      final sub = s.sub != null && subs.contains(s.sub) ? ' · ${s.sub}' : '';
+      rows.add(Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          SizedBox(width: 84, child: Text(first ? d(t) : '', style: Night.caption.copyWith(color: Night.inkMuted))),
+          SizedBox(width: 92, child: Text.rich(TextSpan(children: [
+            TextSpan(text: s.time, style: const TextStyle(color: Night.auroraBlue, fontWeight: FontWeight.w600)),
+            TextSpan(text: ' ${s.zone}', style: Night.caption),
+          ]))),
+          Expanded(child: Text('${s.place}$sub', style: const TextStyle(color: Night.ink, fontSize: 14))),
+        ]),
+      ));
+    }
+    for (final (c, t) in sh.days) {
+      final text = [if (c.hotel.isNotEmpty) '🏨 ${c.hotel}', if (c.note.isNotEmpty) c.note].join('\n');
+      if (text.isEmpty) continue;
+      rows.add(Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          SizedBox(width: 84, child: Text(d(t), style: Night.caption.copyWith(color: Night.inkMuted))),
+          Expanded(child: Text(text, style: Night.caption, maxLines: 3, overflow: TextOverflow.ellipsis)),
+        ]),
+      ));
+    }
+    return Container(
+      padding: const EdgeInsets.all(Night.space4),
+      decoration: BoxDecoration(color: Night.night700, borderRadius: BorderRadius.circular(16), border: Border.all(color: Night.glassLine)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          const Icon(Icons.auto_awesome_outlined, size: 18, color: Night.inkMuted),
+          const SizedBox(width: 6),
+          Expanded(child: Text(tx('ChatGPT 草稿的行程（開團時一起帶入）', 'Itinerary from the ChatGPT draft (added when you create)'), style: Night.caption.copyWith(color: Night.inkMuted))),
+        ]),
+        const SizedBox(height: Night.space2),
+        if (rows.isEmpty) Text(tx('草稿裡沒有集合點', 'No meeting points in this draft'), style: Night.caption) else ...rows,
+        if (sh.dropped > 0) ...[
+          const SizedBox(height: Night.space2),
+          Text(tx('有 ${sh.dropped} 筆超出行程天數，不會帶入。', '${sh.dropped} item(s) fall outside the trip and won\'t be added.'), style: Night.caption.copyWith(color: Night.cityAmber)),
+        ],
+        const SizedBox(height: Night.space2),
+        Text(tx('改出發日的話，集合點會依第幾天跟著平移。開團後可以在行程表修改。', 'If you change the start date, meeting points move with it by day. You can edit the itinerary after creating.'), style: Night.caption),
+      ]),
     );
   }
 }

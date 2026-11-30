@@ -340,7 +340,7 @@ class TourService {
   }
 }
 
-/// 掃到或點到的連結：入團（/g/<團代碼>?v=<版本>）或團購券（/v/<券號>）
+/// 掃到或點到的連結：入團（/g/<團代碼>?v=<版本>）、團購券（/v/<券號>）或 ChatGPT 開團草稿（/d/<草稿代碼>）
 sealed class TourLink {}
 
 class JoinLink extends TourLink {
@@ -354,6 +354,12 @@ class VoucherLink extends TourLink {
   VoucherLink(this.code);
 }
 
+/// ChatGPT 整理好的開團草稿：打開後帶入開團畫面，按「開團」才真的開團
+class DraftLink extends TourLink {
+  final String code;
+  DraftLink(this.code);
+}
+
 TourLink? parseTourLink(String raw) {
   final uri = Uri.tryParse(raw.trim());
   if (uri == null || uri.pathSegments.length < 2) return null;
@@ -363,6 +369,7 @@ TourLink? parseTourLink(String raw) {
     return JoinLink(code, int.tryParse(uri.queryParameters['v'] ?? '') ?? 1);
   }
   if (kind == 'v' && RegExp(r'^[A-HJ-NP-Z2-9]{10}$').hasMatch(code)) return VoucherLink(code);
+  if (kind == 'd' && RegExp(r'^[A-HJ-NP-Z2-9]{10}$').hasMatch(code)) return DraftLink(code);
   return null;
 }
 
@@ -399,6 +406,8 @@ String tourError(String code) => switch (code) {
       'empty' => tx('請輸入內容。', 'Please write something.'),
       'too_many' => tx('數量已達上限。', 'Limit reached.'),
       'closed' => tx('這個投票已經結束了。', 'This poll is closed.'),
+      'draft_expired' => tx('找不到這份開團草稿，或已經超過 7 天失效了。請在 ChatGPT 重新建立。', 'This group draft was not found or has expired (7 days). Create a new one in ChatGPT.'),
+      'draft_claimed' => tx('這份開團草稿已經開過團了。', 'This group draft has already been used.'),
       'voucher_not_found' => tx('找不到這張團購券。', 'Voucher not found.'),
       'voucher_used' => tx('這張團購券已經用過了。', 'This voucher was already used.'),
       'voucher_expired' => tx('這張團購券已經過期。', 'This voucher has expired.'),
