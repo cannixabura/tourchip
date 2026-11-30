@@ -1,0 +1,7 @@
+NEW IN 1.1.1 (iOS) / 1.1.2 (Android)
+A group leader can now start a group from a prepared itinerary ("group draft link", https://tourchip.web.app/d/<code>). Opening the link shows the Create Group screen with the tour name, dates, sub-groups and a preview of meeting points and daily info; tapping Create applies them to the new group. Each draft can be used to create one group only and expires after 7 days. Drafts contain itinerary only (no personal data).
+How to test: on a device that is not in a group, open one of these links (each works once; they expire on Dec 7, 2026):
+https://tourchip.web.app/d/XAM5ZFAWF8
+https://tourchip.web.app/d/JXBWEVX2A3
+https://tourchip.web.app/d/7TS8UHSASV
+If the app is installed it opens directly; otherwise the page links to the App Store, and on first launch the app offers to paste the copied draft link.
