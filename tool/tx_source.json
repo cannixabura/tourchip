@@ -2624,6 +2624,30 @@
 "en": "In a crowd, tap \"Raise flag\". Your screen flashes in the group color with your number, so hold it up for your leader."
 },
 {
+"zh": "主畫面小工具",
+"en": "Home screen widgets"
+},
+{
+"zh": "長按手機主畫面，選「小工具」後找旅行團，有三種：下一個集合（時間、地點、倒數）、今天行程（今天的集合點、天氣、新公告），以及給團主和共同團主看的點名狀態。",
+"en": "Touch and hold your home screen, choose Widgets and find TourChip. There are three: Next meeting (time, place and countdown), Today's plan (today's meetups, weather and new notices) and Roll call status for leaders and co-leaders."
+},
+{
+"zh": "有集合時，團員可以直接在主畫面的小工具按「收到」，到了按「我到了」，不用打開 App；點小工具其他地方會打開 App 對應的畫面。",
+"en": "During a meetup, members can tap \"Got it\" right on the home screen widget, and \"I'm here\" when they arrive, without opening the app. Tap anywhere else on the widget to open that screen in the app."
+},
+{
+"zh": "iPhone 的鎖定畫面也能放小工具；手機鎖住時地點只顯示「集合點」，解鎖後才顯示真的地點。",
+"en": "On iPhone you can also add widgets to the lock screen. While the phone is locked it only shows \"Meeting point\"; the actual place appears after you unlock."
+},
+{
+"zh": "iPhone（iOS 18 以上）可以在控制中心加入「我迷路了」和「集合」，按一下會打開 App 的確認畫面或集合卡，不會直接送出。",
+"en": "On iPhone (iOS 18 or later) you can add \"I'm lost\" and \"Gather\" to Control Center. They open the confirmation screen or the meetup card in the app; nothing is sent until you confirm."
+},
+{
+"zh": "點名小工具只顯示人數和團號，不顯示名字；退團或團結束後，小工具裡的團資訊會自動清掉。",
+"en": "The roll call widget shows only counts and group numbers, never names. When you leave or the group ends, the group details are cleared from the widget."
+},
+{
 "zh": "同意分享後，同一團的人（含領隊）會在 3D 地圖上看到彼此的大頭貼和位置；不在團裡的人看不到任何人。",
 "en": "After you agree to share, everyone in your group, including leaders, sees each other on the 3D map. People outside the group see no one."
 },

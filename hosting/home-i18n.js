@@ -58,6 +58,7 @@ window.TC_I18N = {
     f25: '<b>讲解广播</b>导游对着手机讲，团员用自己的耳机、蓝牙耳机或手机喇叭实时听，取代导览耳机；锁屏也继续听。顶部出现耳机图标，点一下就开始听。可以只讲给某一组，免费、不录音。',
     f26: '<b>艾娅口译<em class="new">新</em></b>和店员、司机面对面，各说各的语言。手机平放在桌上，对方那半边自动倒过来；点麦克风说话，翻好就念给对方听。免费模式在手机上识别和翻译；高品质 AI 双方直接说、不用按，约 60 种语言。不录音、不保存。',
     f27: '<b>18 种语言<em class="new">新</em></b>App 界面、操作说明和推送通知支持 18 种语言：繁中、简中、英、日、韩、马来、印尼、越南、泰、葡萄牙、西班牙、印地、法、德、意大利、捷克、波兰、乌克兰。艾娅也用你的语言回答；团员各自选择自己的语言。',
+    f28: '<b>主屏幕小组件<em class="new">新</em></b>不用打开 App，主屏幕就看得到下一次集合的时间、地点和倒计时，还有今天的行程和天气；有集合时直接在小组件按“收到”“我到了”。领队有点名状态小组件，iPhone 还能放在锁定屏幕和控制中心。',
     who_h: '谁在用旅行团', who_sub: '只要是一群人一起出门，怕有人走散，就用得上。',
     who1: '<b>领队・导游</b><span>出境团、国内团、一日游</span>',
     who2: '<b>老师</b><span>研学、毕业旅行</span>',
@@ -93,6 +94,11 @@ window.TC_I18N = {
     q11: '艾娅要付费吗？我的资料会送去哪里？', a11: '第一次入团（或开团）起 24 小时内可以免费聊 30 次；之后每天有 3 次免费文字聊天；想多聊可以买时光包，语音通话按秒计时、使用通话时间包，或订阅艾娅之友（自动续订月费，每天 20 次聊天、每月 60 分钟通话，可随时取消）。文字由 Anthropic、语音由 OpenAI 处理，只附上领队公布的行程，不含任何人的位置或你的身份；我们不录音。详见<a href="/privacy">隐私权政策</a>与<a href="/terms">使用条款</a>。',
     cta_h: '下一趟，一个都不走散', cta_sub: '免费下载，20 人、3 天以内不用付费。',
     foot_label: '法律与联系', foot_support: '支持与联系', foot_delete: '删除资料', foot_child: '儿童安全', foot_contact: '联系我们',
+    foot_apps: '我们的 App',
+    app_mood: '城市低语',
+    app_onerule: '一句家规',
+    app_ailive: 'Ailive 爱赖',
+    app_tour: '旅行团',
     foot_copy: '© 2026 Softchip · 旅行团 TourChip'
   },
 
@@ -154,6 +160,7 @@ window.TC_I18N = {
     f25: '<b>Live talk</b>Your guide talks into their phone and the group listens live with their own earphones, Bluetooth or phone speaker, instead of tour headsets. It keeps playing with the screen locked. Tap the headphone icon at the top to listen. Talk to one sub-group if you like. Free, and nothing is recorded.',
     f26: '<b>AIYA interpreter<em class="new">New</em></b>Talk face to face with shop staff or drivers, each in your own language. Lay the phone flat and the other half flips for them; tap the mic, speak, and the translation is read aloud. Free mode recognizes and translates on your phone; Premium AI lets you both just talk, in about 60 languages. Nothing is recorded or kept.',
     f27: '<b>18 languages<em class="new">New</em></b>The app, help and push notifications are available in 18 languages: Traditional Chinese, Simplified Chinese, English, Japanese, Korean, Malay, Indonesian, Vietnamese, Thai, Portuguese, Spanish, Hindi, French, German, Italian, Czech, Polish and Ukrainian. AIYA answers in your language too, and each member picks their own language.',
+    f28: '<b>Home screen widgets<em class="new">New</em></b>See your next meeting\'s time, place and countdown, plus today\'s plan and weather, right on your home screen. During a meetup, tap "Got it" or "I\'m here" on the widget without opening the app. Leaders get a roll call widget, and on iPhone you can add them to the lock screen and Control Center.',
     who_h: 'Who uses TourChip', who_sub: 'Any group heading out together that doesn\'t want to lose anyone.',
     who1: '<b>Tour leaders & guides</b><span>Overseas tours, local tours, day trips</span>',
     who2: '<b>Teachers</b><span>School trips, graduation trips</span>',
@@ -189,6 +196,11 @@ window.TC_I18N = {
     q11: 'Does AIYA cost anything? Where does my data go?', a11: 'Your first 24 hours after first joining (or starting) a group include 30 free chats; after that you get 3 free text chats a day. For more, buy a time pack; voice calls are charged by the second from call time packs, or subscribe to AIYA Friend (auto-renewing monthly: 20 chats a day and 60 call minutes a month, cancel any time). Text is processed by Anthropic and voice by OpenAI, with only the itinerary your leader posted, never anyone\'s location or your identity. We don\'t record calls. See the <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms</a>.',
     cta_h: 'On your next trip, nobody gets left behind', cta_sub: 'Free to download. Free for up to 20 people and 3 days.',
     foot_label: 'Legal and contact', foot_support: 'Support', foot_delete: 'Delete your data', foot_child: 'Child safety', foot_contact: 'Contact us',
+    foot_apps: 'Our apps',
+    app_mood: 'Mood Whisper',
+    app_onerule: 'OneRule AI',
+    app_ailive: 'Ailive',
+    app_tour: 'TourChip',
     foot_copy: '© 2026 Softchip · TourChip'
   },
 
@@ -250,6 +262,7 @@ window.TC_I18N = {
     f25: '<b>ライブ解説</b>ガイドがスマホに向かって話すと、メンバーは自分のイヤホン、Bluetoothイヤホン、スマホのスピーカーでリアルタイムに聞けます。ガイド用レシーバーは不要で、画面をロックしても続きます。上部のヘッドホンアイコンを押せば聞けます。1つのグループだけに話すこともでき、無料で録音はしません。',
     f26: '<b>AIYA 通訳<em class="new">新</em></b>店員さんや運転手さんと、それぞれの言葉で対面会話。スマホを平らに置くと相手側が自動で逆さまに。マイクをタップして話すと、翻訳して読み上げます。無料モードは端末内で認識・翻訳、高品質AIならボタンなしでそのまま話せて約60言語に対応。録音も保存もしません。',
     f27: '<b>18の言語<em class="new">新</em></b>アプリ画面、使い方ガイド、通知が18言語に対応：繁体字中国語、簡体字中国語、英語、日本語、韓国語、マレー語、インドネシア語、ベトナム語、タイ語、ポルトガル語、スペイン語、ヒンディー語、フランス語、ドイツ語、イタリア語、チェコ語、ポーランド語、ウクライナ語。AIYAもあなたの言語で答えます。メンバーはそれぞれ自分の言語を選べます。',
+    f28: '<b>ホーム画面のウィジェット<em class="new">新</em></b>アプリを開かなくても、ホーム画面で次の集合の時間・場所・カウントダウン、今日の予定と天気が見られます。集合のときはウィジェットで「了解」「着いた」をそのまま押せます。リーダー向けの点呼ウィジェットもあり、iPhoneではロック画面やコントロールセンターにも置けます。',
     who_h: 'こんな人に使われています', who_sub: 'みんなで出かけて、誰もはぐれさせたくないなら。',
     who1: '<b>ツアーリーダー・ガイド</b><span>海外ツアー、国内ツアー、日帰り</span>',
     who2: '<b>先生</b><span>校外学習、修学旅行</span>',
@@ -285,6 +298,11 @@ window.TC_I18N = {
     q11: 'AIYAは有料？データはどこに送られる？', a11: '初めて入団（または開団）してから24時間は30回まで無料、その後は文字チャットが毎日3回無料。もっと話すにはタイムパック、音声通話は秒単位で通話時間パックから差し引き、またはAIYAフレンド（自動更新の月額：毎日20回のチャットと毎月60分の通話、いつでも解約可）に登録できます。文字はAnthropic、音声はOpenAIが処理し、送るのはリーダーが公開した行程だけで、誰の位置やあなたの身元も含みません。通話は録音しません。詳しくは<a href="/privacy">プライバシーポリシー</a>と<a href="/terms">利用規約</a>をご覧ください。',
     cta_h: '次の旅行は、誰もはぐれない', cta_sub: 'ダウンロード無料。20人・3日までは料金不要です。',
     foot_label: '法的情報と連絡先', foot_support: 'サポート', foot_delete: 'データの削除', foot_child: '子どもの安全', foot_contact: 'お問い合わせ',
+    foot_apps: '私たちのアプリ',
+    app_mood: 'Mood Whisper',
+    app_onerule: 'OneRule AI',
+    app_ailive: 'Ailive',
+    app_tour: 'TourChip',
     foot_copy: '© 2026 Softchip · TourChip'
   },
 
@@ -346,6 +364,7 @@ window.TC_I18N = {
     f25: '<b>라이브 해설</b>가이드가 휴대폰에 대고 말하면 멤버는 자기 이어폰, 블루투스 이어폰, 휴대폰 스피커로 실시간으로 들어요. 가이드 수신기가 필요 없고 화면을 잠가도 계속 들려요. 위쪽 헤드폰 아이콘을 누르면 들을 수 있어요. 한 조에만 말할 수도 있고, 무료이며 녹음하지 않아요.',
     f26: '<b>AIYA 통역<em class="new">새 기능</em></b>점원, 기사님과 각자의 언어로 마주 보고 대화해요. 휴대폰을 평평하게 놓으면 상대방 쪽이 자동으로 뒤집혀요. 마이크를 누르고 말하면 번역해서 읽어 줘요. 무료 모드는 휴대폰에서 인식·번역하고, 고품질 AI는 버튼 없이 그냥 말하면 되며 약 60개 언어를 지원해요. 녹음하거나 저장하지 않아요.',
     f27: '<b>18개 언어<em class="new">새 기능</em></b>앱 화면, 사용 방법, 알림을 18개 언어로 볼 수 있어요: 중국어(번체), 중국어(간체), 영어, 일본어, 한국어, 말레이어, 인도네시아어, 베트남어, 태국어, 포르투갈어, 스페인어, 힌디어, 프랑스어, 독일어, 이탈리아어, 체코어, 폴란드어, 우크라이나어. AIYA도 내 언어로 대답하고, 멤버마다 자기 언어를 고를 수 있어요.',
+    f28: '<b>홈 화면 위젯<em class="new">새 기능</em></b>앱을 열지 않아도 홈 화면에서 다음 집합의 시간, 장소, 카운트다운과 오늘 일정, 날씨를 볼 수 있어요. 집합 때는 위젯에서 바로 "확인" "도착했어요"를 누르세요. 리더용 출석 위젯도 있고, iPhone에서는 잠금 화면과 제어 센터에도 둘 수 있어요.',
     who_h: '이런 분들이 써요', who_sub: '함께 나가서 아무도 잃어버리고 싶지 않다면.',
     who1: '<b>인솔자·가이드</b><span>해외 여행, 국내 여행, 당일치기</span>',
     who2: '<b>선생님</b><span>현장 체험 학습, 수학여행</span>',
@@ -381,6 +400,11 @@ window.TC_I18N = {
     q11: 'AIYA는 유료인가요? 내 데이터는 어디로 가나요?', a11: '처음 그룹에 들어가거나 그룹을 만든 뒤 24시간 동안은 30번까지 무료이고, 그 후로는 글 대화가 매일 3번 무료예요. 더 하려면 타임 팩을 사고, 음성 통화는 초 단위로 통화 시간 팩에서 차감되며, AIYA 프렌드(자동 갱신 월간: 매일 대화 20번, 매달 통화 60분, 언제든 해지 가능)를 구독할 수도 있어요. 글은 Anthropic, 음성은 OpenAI가 처리하고 리더가 올린 일정만 함께 보내며 누구의 위치나 신원도 포함하지 않아요. 통화는 녹음하지 않아요. <a href="/privacy">개인정보처리방침</a>과 <a href="/terms">이용약관</a>을 확인하세요.',
     cta_h: '다음 여행은 아무도 잃어버리지 않게', cta_sub: '무료 다운로드. 20명·3일까지는 요금이 없어요.',
     foot_label: '법적 고지와 연락처', foot_support: '지원', foot_delete: '데이터 삭제', foot_child: '아동 안전', foot_contact: '문의하기',
+    foot_apps: '우리의 앱',
+    app_mood: 'Mood Whisper',
+    app_onerule: 'OneRule AI',
+    app_ailive: 'Ailive',
+    app_tour: 'TourChip',
     foot_copy: '© 2026 Softchip · TourChip'
   },
 
@@ -442,6 +466,7 @@ window.TC_I18N = {
     f25: '<b>Siaran langsung</b>Pemandu bercakap ke telefon dan kumpulan mendengar secara langsung dengan fon telinga sendiri, Bluetooth atau pembesar suara telefon, tanpa set kepala pelancongan. Terus dimainkan walaupun skrin dikunci. Tekan ikon fon kepala di atas untuk mendengar. Boleh bercakap kepada satu subkumpulan sahaja. Percuma, tiada rakaman.',
     f26: '<b>Jurubahasa AIYA<em class="new">Baharu</em></b>Bercakap bersemuka dengan pekedai atau pemandu, masing-masing dalam bahasa sendiri. Letakkan telefon rata dan separuh lagi diterbalikkan untuk mereka; ketik mikrofon, bercakap, dan terjemahan disebut dengan kuat. Mod percuma mengecam dan menterjemah dalam telefon; AI premium membolehkan anda berdua terus bercakap, dalam kira-kira 60 bahasa. Tiada rakaman, tiada simpanan.',
     f27: '<b>18 bahasa<em class="new">Baharu</em></b>Aplikasi, bantuan dan pemberitahuan tersedia dalam 18 bahasa: Cina Tradisional, Cina Ringkas, Inggeris, Jepun, Korea, Melayu, Indonesia, Vietnam, Thai, Portugis, Sepanyol, Hindi, Perancis, Jerman, Itali, Czech, Poland dan Ukraine. AIYA juga menjawab dalam bahasa anda, dan setiap ahli memilih bahasa sendiri.',
+    f28: '<b>Widget skrin utama<em class="new">Baharu</em></b>Lihat masa, tempat dan kiraan detik untuk berkumpul seterusnya, serta rancangan dan cuaca hari ini, terus di skrin utama. Semasa berkumpul, ketik "Diterima" atau "Saya sudah sampai" pada widget tanpa membuka aplikasi. Ketua ada widget panggilan nama, dan di iPhone ia boleh diletak pada skrin kunci dan Pusat Kawalan.',
     who_h: 'Siapa guna TourChip', who_sub: 'Mana-mana kumpulan yang keluar bersama dan tak mahu sesiapa tertinggal.',
     who1: '<b>Ketua rombongan & pemandu</b><span>Lawatan luar negara, tempatan, sehari</span>',
     who2: '<b>Guru</b><span>Lawatan sekolah, lawatan tamat pengajian</span>',
@@ -477,6 +502,11 @@ window.TC_I18N = {
     q11: 'Adakah AIYA berbayar? Ke mana data saya pergi?', a11: '24 jam pertama selepas kali pertama menyertai (atau membuka) kumpulan termasuk 30 sembang percuma; selepas itu anda dapat 3 sembang teks percuma sehari. Untuk lebih, beli pek masa; panggilan suara dikira mengikut saat daripada pek masa panggilan, atau langgan AIYA Friend (bulanan diperbaharui automatik: 20 sembang sehari dan 60 minit panggilan sebulan, batal bila-bila masa). Teks diproses oleh Anthropic dan suara oleh OpenAI, hanya dengan jadual yang disiarkan ketua, tanpa lokasi sesiapa atau identiti anda. Kami tidak merakam panggilan. Lihat <a href="/privacy">Dasar Privasi</a> dan <a href="/terms">Terma</a>.',
     cta_h: 'Lawatan seterusnya, tiada siapa tertinggal', cta_sub: 'Muat turun percuma. Percuma sehingga 20 orang dan 3 hari.',
     foot_label: 'Undang-undang dan hubungi', foot_support: 'Sokongan', foot_delete: 'Padam data anda', foot_child: 'Keselamatan kanak-kanak', foot_contact: 'Hubungi kami',
+    foot_apps: 'Aplikasi kami',
+    app_mood: 'Mood Whisper',
+    app_onerule: 'OneRule AI',
+    app_ailive: 'Ailive',
+    app_tour: 'TourChip',
     foot_copy: '© 2026 Softchip · TourChip'
   },
 
@@ -538,6 +568,7 @@ window.TC_I18N = {
     f25: '<b>Siaran langsung</b>Pemandu berbicara ke ponsel dan grup mendengar langsung dengan earphone sendiri, Bluetooth, atau speaker ponsel, tanpa headset tur. Tetap terdengar saat layar terkunci. Ketuk ikon headphone di atas untuk mendengar. Bisa hanya untuk satu subgrup. Gratis, tidak direkam.',
     f26: '<b>Penerjemah AIYA<em class="new">Baru</em></b>Bicara tatap muka dengan penjaga toko atau sopir, masing-masing dalam bahasa sendiri. Letakkan ponsel mendatar dan sisi lawan bicara otomatis terbalik; ketuk mikrofon, bicara, lalu terjemahannya dibacakan. Mode gratis mengenali dan menerjemahkan di ponsel; AI premium membuat kalian cukup bicara, dalam sekitar 60 bahasa. Tidak direkam, tidak disimpan.',
     f27: '<b>18 bahasa<em class="new">Baru</em></b>Aplikasi, bantuan, dan notifikasi tersedia dalam 18 bahasa: Mandarin Tradisional, Mandarin Sederhana, Inggris, Jepang, Korea, Melayu, Indonesia, Vietnam, Thai, Portugis, Spanyol, Hindi, Prancis, Jerman, Italia, Ceko, Polandia, dan Ukraina. AIYA juga menjawab dalam bahasamu, dan setiap anggota memilih bahasanya sendiri.',
+    f28: '<b>Widget layar utama<em class="new">Baru</em></b>Lihat waktu, tempat, dan hitung mundur kumpul berikutnya, juga rencana dan cuaca hari ini, langsung di layar utama. Saat kumpul, ketuk "Siap" atau "Saya sudah sampai" di widget tanpa membuka aplikasi. Ketua punya widget absen, dan di iPhone bisa dipasang di layar kunci dan Pusat Kontrol.',
     who_h: 'Siapa yang memakai TourChip', who_sub: 'Grup mana pun yang pergi bersama dan tidak ingin ada yang tertinggal.',
     who1: '<b>Tour leader & pemandu</b><span>Tur luar negeri, domestik, sehari</span>',
     who2: '<b>Guru</b><span>Karyawisata, study tour</span>',
@@ -573,6 +604,11 @@ window.TC_I18N = {
     q11: 'Apakah AIYA berbayar? Ke mana dataku dikirim?', a11: '24 jam pertama sejak pertama kali bergabung (atau membuat) grup, kamu dapat 30 obrolan gratis; setelah itu 3 obrolan teks gratis per hari. Untuk lebih, beli paket waktu; panggilan suara dihitung per detik dari paket waktu panggilan, atau berlangganan AIYA Friend (bulanan otomatis: 20 obrolan per hari dan 60 menit panggilan per bulan, bisa dibatalkan kapan saja). Teks diproses Anthropic dan suara oleh OpenAI, hanya dengan jadwal dari pemimpin, tanpa lokasi siapa pun atau identitasmu. Kami tidak merekam panggilan. Lihat <a href="/privacy">Kebijakan Privasi</a> dan <a href="/terms">Ketentuan</a>.',
     cta_h: 'Perjalanan berikutnya, tak ada yang tertinggal', cta_sub: 'Gratis diunduh. Gratis hingga 20 orang dan 3 hari.',
     foot_label: 'Hukum dan kontak', foot_support: 'Bantuan', foot_delete: 'Hapus data Anda', foot_child: 'Keselamatan anak', foot_contact: 'Hubungi kami',
+    foot_apps: 'Aplikasi kami',
+    app_mood: 'Mood Whisper',
+    app_onerule: 'OneRule AI',
+    app_ailive: 'Ailive',
+    app_tour: 'TourChip',
     foot_copy: '© 2026 Softchip · TourChip'
   },
 
@@ -634,6 +670,7 @@ window.TC_I18N = {
     f25: '<b>Phát thuyết minh trực tiếp</b>Hướng dẫn viên nói vào điện thoại, cả đoàn nghe trực tiếp bằng tai nghe riêng, tai nghe Bluetooth hoặc loa điện thoại, không cần bộ tai nghe thuyết minh. Khóa màn hình vẫn nghe tiếp. Bấm biểu tượng tai nghe ở trên cùng để nghe. Có thể chỉ nói cho một nhóm. Miễn phí, không ghi âm.',
     f26: '<b>Phiên dịch AIYA<em class="new">Mới</em></b>Nói chuyện trực tiếp với nhân viên cửa hàng hay tài xế, mỗi người một ngôn ngữ. Đặt điện thoại nằm phẳng, nửa bên kia tự lật cho họ; chạm micrô, nói, bản dịch được đọc to. Chế độ miễn phí nhận dạng và dịch ngay trên điện thoại; AI cao cấp cho cả hai cứ nói, khoảng 60 ngôn ngữ. Không ghi âm, không lưu.',
     f27: '<b>18 ngôn ngữ<em class="new">Mới</em></b>Ứng dụng, hướng dẫn và thông báo có 18 ngôn ngữ: tiếng Trung phồn thể, Trung giản thể, Anh, Nhật, Hàn, Mã Lai, Indonesia, Việt, Thái, Bồ Đào Nha, Tây Ban Nha, Hindi, Pháp, Đức, Ý, Séc, Ba Lan và Ukraina. AIYA cũng trả lời bằng ngôn ngữ của bạn; mỗi thành viên tự chọn ngôn ngữ của mình.',
+    f28: '<b>Tiện ích màn hình chính<em class="new">Mới</em></b>Xem giờ, địa điểm và đếm ngược lần tập trung tới, cùng lịch trình và thời tiết hôm nay ngay trên màn hình chính. Khi tập trung, bấm "Đã nhận" hoặc "Tôi đến rồi" trên tiện ích mà không cần mở ứng dụng. Trưởng đoàn có tiện ích điểm danh, và trên iPhone có thể đặt ở màn hình khóa và Trung tâm điều khiển.',
     who_h: 'Ai dùng TourChip', who_sub: 'Bất kỳ nhóm nào đi cùng nhau và không muốn ai bị lạc.',
     who1: '<b>Trưởng đoàn & hướng dẫn viên</b><span>Tour nước ngoài, trong nước, trong ngày</span>',
     who2: '<b>Giáo viên</b><span>Dã ngoại, chuyến đi tốt nghiệp</span>',
@@ -669,6 +706,11 @@ window.TC_I18N = {
     q11: 'AIYA có tính phí không? Dữ liệu của tôi được gửi đi đâu?', a11: '24 giờ đầu kể từ lần đầu vào (hoặc tạo) đoàn được trò chuyện miễn phí 30 lượt; sau đó mỗi ngày có 3 lượt trò chuyện bằng chữ miễn phí. Muốn thêm thì mua gói thời gian; gọi thoại tính theo giây từ gói thời gian gọi, hoặc đăng ký AIYA Friend (gói tháng tự gia hạn: 20 lượt mỗi ngày và 60 phút gọi mỗi tháng, hủy bất cứ lúc nào). Chữ do Anthropic và giọng nói do OpenAI xử lý, chỉ kèm lịch trình trưởng đoàn đã đăng, không có vị trí của ai hay danh tính của bạn. Chúng tôi không ghi âm cuộc gọi. Xem <a href="/privacy">Chính sách quyền riêng tư</a> và <a href="/terms">Điều khoản</a>.',
     cta_h: 'Chuyến đi tới, không ai bị bỏ lại', cta_sub: 'Tải miễn phí. Miễn phí đến 20 người và 3 ngày.',
     foot_label: 'Pháp lý và liên hệ', foot_support: 'Hỗ trợ', foot_delete: 'Xóa dữ liệu', foot_child: 'An toàn trẻ em', foot_contact: 'Liên hệ',
+    foot_apps: 'Ứng dụng của chúng tôi',
+    app_mood: 'Mood Whisper',
+    app_onerule: 'OneRule AI',
+    app_ailive: 'Ailive',
+    app_tour: 'TourChip',
     foot_copy: '© 2026 Softchip · TourChip'
   },
 
@@ -730,6 +772,7 @@ window.TC_I18N = {
     f25: '<b>บรรยายสด</b>ไกด์พูดใส่โทรศัพท์ สมาชิกฟังสดด้วยหูฟังของตัวเอง หูฟังบลูทูธ หรือลำโพงโทรศัพท์ ไม่ต้องใช้ชุดหูฟังนำเที่ยว ล็อกหน้าจอก็ยังฟังต่อได้ แตะไอคอนหูฟังด้านบนเพื่อฟัง เลือกพูดให้กลุ่มย่อยเดียวได้ ฟรีและไม่มีการบันทึก',
     f26: '<b>ล่าม AIYA<em class="new">ใหม่</em></b>คุยต่อหน้ากับพนักงานร้านหรือคนขับ ต่างคนต่างพูดภาษาของตัวเอง วางโทรศัพท์ราบแล้วอีกครึ่งจะกลับหัวให้อีกฝ่าย แตะไมโครโฟนแล้วพูด ระบบจะแปลและอ่านออกเสียง โหมดฟรีรู้จำเสียงและแปลในเครื่อง ส่วน AI คุณภาพสูงพูดได้เลยไม่ต้องกด รองรับราว 60 ภาษา ไม่บันทึกเสียงและไม่เก็บข้อมูล',
     f27: '<b>18 ภาษา<em class="new">ใหม่</em></b>หน้าแอป คู่มือการใช้ และการแจ้งเตือนใช้ได้ 18 ภาษา: จีนตัวเต็ม จีนตัวย่อ อังกฤษ ญี่ปุ่น เกาหลี มลายู อินโดนีเซีย เวียดนาม ไทย โปรตุเกส สเปน ฮินดี ฝรั่งเศส เยอรมัน อิตาลี เช็ก โปแลนด์ และยูเครน AIYA ก็ตอบเป็นภาษาของคุณ และสมาชิกแต่ละคนเลือกภาษาของตัวเองได้',
+    f28: '<b>วิดเจ็ตหน้าจอหลัก<em class="new">ใหม่</em></b>ดูเวลา สถานที่ และนับถอยหลังของการรวมตัวครั้งถัดไป พร้อมแผนและสภาพอากาศวันนี้ได้บนหน้าจอหลัก เมื่อรวมตัวกด "รับทราบ" หรือ "ฉันมาถึงแล้ว" บนวิดเจ็ตได้เลยโดยไม่ต้องเปิดแอป หัวหน้ามีวิดเจ็ตเช็กชื่อ และบน iPhone วางบนหน้าจอล็อกและศูนย์ควบคุมได้',
     who_h: 'ใครใช้ TourChip', who_sub: 'ทุกกลุ่มที่ออกเดินทางด้วยกันและไม่อยากให้ใครหลง',
     who1: '<b>หัวหน้าทัวร์และไกด์</b><span>ทัวร์ต่างประเทศ ในประเทศ ไปเช้าเย็นกลับ</span>',
     who2: '<b>ครู</b><span>ทัศนศึกษา ทริปจบการศึกษา</span>',
@@ -765,6 +808,11 @@ window.TC_I18N = {
     q11: 'AIYA มีค่าใช้จ่ายไหม ข้อมูลของฉันถูกส่งไปที่ไหน', a11: '24 ชั่วโมงแรกหลังเข้ากลุ่ม (หรือสร้างกลุ่ม) ครั้งแรก แชทฟรีได้ 30 ครั้ง หลังจากนั้นแชทข้อความฟรีวันละ 3 ครั้ง อยากได้มากกว่านี้ซื้อแพ็กเวลาได้ การโทรคิดเป็นวินาทีจากแพ็กเวลาโทร หรือสมัคร AIYA Friend (รายเดือนต่ออายุอัตโนมัติ: แชทวันละ 20 ครั้งและโทร 60 นาทีต่อเดือน ยกเลิกได้ทุกเมื่อ) ข้อความประมวลผลโดย Anthropic และเสียงโดย OpenAI ส่งไปพร้อมกำหนดการที่หัวหน้าโพสต์เท่านั้น ไม่มีตำแหน่งของใครหรือตัวตนของคุณ เราไม่บันทึกการโทร ดู<a href="/privacy">นโยบายความเป็นส่วนตัว</a>และ<a href="/terms">ข้อกำหนด</a>',
     cta_h: 'ทริปหน้า ไม่มีใครหลงกลุ่ม', cta_sub: 'ดาวน์โหลดฟรี ฟรีสูงสุด 20 คนและ 3 วัน',
     foot_label: 'กฎหมายและการติดต่อ', foot_support: 'ช่วยเหลือ', foot_delete: 'ลบข้อมูลของคุณ', foot_child: 'ความปลอดภัยของเด็ก', foot_contact: 'ติดต่อเรา',
+    foot_apps: 'แอปของเรา',
+    app_mood: 'Mood Whisper',
+    app_onerule: 'OneRule AI',
+    app_ailive: 'Ailive',
+    app_tour: 'TourChip',
     foot_copy: '© 2026 Softchip · TourChip'
   },
   pt: {
@@ -833,6 +881,7 @@ window.TC_I18N = {
     f25: '<b>Ao vivo</b>O guia fala no celular e o grupo ouve ao vivo com seus próprios fones, Bluetooth ou alto-falante do celular, sem receptores de turismo. Continua tocando com a tela bloqueada. Toque no ícone de fone no topo para ouvir. Dá para falar só com um subgrupo. Grátis, e nada é gravado.',
     f26: '<b>Intérprete AIYA<em class="new">Novo</em></b>Converse frente a frente com vendedores ou motoristas, cada um no seu idioma. Deixe o celular deitado e a outra metade vira para a outra pessoa; toque no microfone, fale, e a tradução é lida em voz alta. O modo grátis reconhece e traduz no celular; a IA premium deixa vocês só falarem, em cerca de 60 idiomas. Nada é gravado nem guardado.',
     f27: '<b>18 idiomas<em class="new">Novo</em></b>App, ajuda e notificações em 18 idiomas: chinês tradicional, chinês simplificado, inglês, japonês, coreano, malaio, indonésio, vietnamita, tailandês, português, espanhol, hindi, francês, alemão, italiano, tcheco, polonês e ucraniano. A AIYA também responde no seu idioma, e cada membro escolhe o próprio idioma.',
+    f28: '<b>Widgets da tela inicial<em class="new">Novo</em></b>Veja horário, local e contagem regressiva do próximo encontro, além do plano e do clima de hoje, direto na tela inicial. Num encontro, toque em "Recebido" ou "Cheguei" no widget sem abrir o app. Líderes têm um widget da chamada e, no iPhone, dá para colocá-los na tela bloqueada e na Central de Controle.',
     who_h: 'Quem usa o TourChip',
     who_sub: 'Qualquer grupo que sai junto e não quer perder ninguém.',
     who1: '<b>Líderes de grupo e guias</b><span>Viagens internacionais, passeios locais, bate-voltas</span>',
@@ -890,6 +939,11 @@ window.TC_I18N = {
     foot_delete: 'Apagar seus dados',
     foot_child: 'Segurança infantil',
     foot_contact: 'Fale conosco',
+    foot_apps: 'Nossos apps',
+    app_mood: 'Mood Whisper',
+    app_onerule: 'OneRule AI',
+    app_ailive: 'Ailive',
+    app_tour: 'TourChip',
     foot_copy: '© 2026 Softchip · TourChip'
   },
   es: {
@@ -958,6 +1012,7 @@ window.TC_I18N = {
     f25: '<b>En vivo</b>El guía habla al teléfono y el grupo escucha en vivo con sus propios auriculares, Bluetooth o el altavoz del teléfono, sin receptores de tour. Sigue sonando con la pantalla bloqueada. Toca el ícono de auriculares arriba para escuchar. Puedes hablar solo a un subgrupo. Gratis, y no se graba nada.',
     f26: '<b>Intérprete AIYA<em class="new">Nuevo</em></b>Habla cara a cara con dependientes o conductores, cada uno en su idioma. Deja el teléfono plano y la otra mitad se gira para la otra persona; toca el micrófono, habla y la traducción se lee en voz alta. El modo gratis reconoce y traduce en el teléfono; la IA premium les deja solo hablar, en unos 60 idiomas. No se graba ni se guarda nada.',
     f27: '<b>18 idiomas<em class="new">Nuevo</em></b>La app, la ayuda y las notificaciones están en 18 idiomas: chino tradicional, chino simplificado, inglés, japonés, coreano, malayo, indonesio, vietnamita, tailandés, portugués, español, hindi, francés, alemán, italiano, checo, polaco y ucraniano. AIYA también responde en tu idioma, y cada miembro elige el suyo.',
+    f28: '<b>Widgets de la pantalla de inicio<em class="new">Nuevo</em></b>Ve la hora, el lugar y la cuenta regresiva de la próxima reunión, además del plan y el clima de hoy, en tu pantalla de inicio. En una reunión, toca "Entendido" o "Ya llegué" en el widget sin abrir la app. Los líderes tienen un widget de la lista y, en el iPhone, puedes ponerlos en la pantalla bloqueada y el Centro de control.',
     who_h: 'Quién usa TourChip',
     who_sub: 'Cualquier grupo que sale junto y no quiere perder a nadie.',
     who1: '<b>Líderes de grupo y guías</b><span>Viajes al extranjero, tours locales, excursiones de un día</span>',
@@ -1015,6 +1070,11 @@ window.TC_I18N = {
     foot_delete: 'Borrar tus datos',
     foot_child: 'Seguridad infantil',
     foot_contact: 'Contáctanos',
+    foot_apps: 'Nuestras apps',
+    app_mood: 'Mood Whisper',
+    app_onerule: 'OneRule AI',
+    app_ailive: 'Ailive',
+    app_tour: 'TourChip',
     foot_copy: '© 2026 Softchip · TourChip'
   },
   hi: {
@@ -1083,6 +1143,7 @@ window.TC_I18N = {
     f25: '<b>लाइव कमेंट्री</b>गाइड फ़ोन में बोलते हैं और ग्रुप अपने ईयरफ़ोन, ब्लूटूथ या फ़ोन स्पीकर से लाइव सुनता है, टूर हेडसेट की ज़रूरत नहीं। स्क्रीन लॉक होने पर भी चलता रहता है। सुनने के लिए ऊपर हेडफ़ोन आइकन दबाएँ। सिर्फ़ एक उप-ग्रुप से भी बात कर सकते हैं। मुफ़्त, और कुछ रिकॉर्ड नहीं होता।',
     f26: '<b>AIYA दुभाषिया<em class="new">नया</em></b>दुकानदार या ड्राइवर से आमने-सामने बात करें, सब अपनी-अपनी भाषा में। फ़ोन सपाट रखें, दूसरा आधा हिस्सा उनके लिए अपने आप उल्टा हो जाता है; माइक टैप करें, बोलें, और अनुवाद बोलकर सुनाया जाता है। मुफ़्त मोड फ़ोन पर ही पहचानता और अनुवाद करता है; प्रीमियम AI में दोनों बस बोलें, लगभग 60 भाषाओं में। कुछ भी रिकॉर्ड या सेव नहीं होता।',
     f27: '<b>18 भाषाएँ<em class="new">नया</em></b>ऐप, मदद और सूचनाएँ 18 भाषाओं में: पारंपरिक चीनी, सरलीकृत चीनी, अंग्रेज़ी, जापानी, कोरियाई, मलय, इंडोनेशियाई, वियतनामी, थाई, पुर्तगाली, स्पेनिश, हिंदी, फ़्रेंच, जर्मन, इतालवी, चेक, पोलिश और यूक्रेनी। AIYA भी आपकी भाषा में जवाब देती है, और हर सदस्य अपनी भाषा खुद चुनता है।',
+    f28: '<b>होम स्क्रीन विजेट<em class="new">नया</em></b>अगली बार इकट्ठा होने का समय, जगह और उलटी गिनती, साथ में आज की योजना और मौसम, सीधे होम स्क्रीन पर देखें। इकट्ठा होते समय ऐप खोले बिना विजेट पर "मिल गया" या "मैं यहाँ हूँ" दबाएँ। लीडर के लिए हाज़िरी विजेट है, और iPhone पर इन्हें लॉक स्क्रीन और कंट्रोल सेंटर में भी लगा सकते हैं।',
     who_h: 'TourChip कौन इस्तेमाल करता है',
     who_sub: 'कोई भी ग्रुप जो साथ घूमने जा रहा है और किसी को खोना नहीं चाहता।',
     who1: '<b>टूर लीडर और गाइड</b><span>विदेश टूर, लोकल टूर, एक दिन की ट्रिप</span>',
@@ -1140,6 +1201,11 @@ window.TC_I18N = {
     foot_delete: 'अपना डेटा डिलीट करें',
     foot_child: 'बच्चों की सुरक्षा',
     foot_contact: 'संपर्क करें',
+    foot_apps: 'हमारे ऐप',
+    app_mood: 'Mood Whisper',
+    app_onerule: 'OneRule AI',
+    app_ailive: 'Ailive',
+    app_tour: 'TourChip',
     foot_copy: '© 2026 Softchip · TourChip'
   },
   fr: {
@@ -1208,6 +1274,7 @@ window.TC_I18N = {
     f25: '<b>Diffusion vocale</b>Votre guide parle dans son téléphone et le groupe écoute en direct avec ses propres écouteurs, en Bluetooth ou sur le haut-parleur, sans audioguides. La lecture continue écran verrouillé. Touchez l\'icône casque en haut pour écouter. Adressez-vous à un seul sous-groupe si vous voulez. Gratuit, et rien n\'est enregistré.',
     f26: '<b>Interprète AIYA<em class="new">Nouveau</em></b>Parlez face à face avec un vendeur ou un chauffeur, chacun dans sa langue. Posez le téléphone à plat, l\'autre moitié s\'affiche dans son sens ; touchez le micro, parlez, et la traduction est lue à voix haute. Le mode gratuit reconnaît et traduit sur votre téléphone ; l\'IA Premium vous permet de parler simplement tous les deux, dans environ 60 langues. Rien n\'est enregistré ni conservé.',
     f27: '<b>18 langues<em class="new">Nouveau</em></b>L\'app, l\'aide et les notifications sont disponibles en 18 langues : chinois traditionnel, chinois simplifié, anglais, japonais, coréen, malais, indonésien, vietnamien, thaï, portugais, espagnol, hindi, français, allemand, italien, tchèque, polonais et ukrainien. AIYA vous répond aussi dans votre langue, et chaque membre choisit la sienne.',
+    f28: '<b>Widgets de l\'écran d\'accueil<em class="new">Nouveau</em></b>Voyez l\'heure, le lieu et le compte à rebours du prochain rassemblement, ainsi que le programme et la météo du jour, sur l\'écran d\'accueil. Pendant un rassemblement, touchez « Bien reçu » ou « Je suis là » sur le widget sans ouvrir l\'app. Les responsables ont un widget d\'appel, et sur iPhone on peut les mettre sur l\'écran verrouillé et dans le centre de contrôle.',
     who_h: 'Qui utilise TourChip',
     who_sub: 'Tout groupe qui part ensemble et ne veut perdre personne.',
     who1: '<b>Accompagnateurs et guides</b><span>Circuits à l\'étranger, visites locales, excursions d\'une journée</span>',
@@ -1265,6 +1332,11 @@ window.TC_I18N = {
     foot_delete: 'Supprimer vos données',
     foot_child: 'Sécurité des enfants',
     foot_contact: 'Nous contacter',
+    foot_apps: 'Nos apps',
+    app_mood: 'Mood Whisper',
+    app_onerule: 'OneRule AI',
+    app_ailive: 'Ailive',
+    app_tour: 'TourChip',
     foot_copy: '© 2026 Softchip · TourChip'
   },
   de: {
@@ -1333,6 +1405,7 @@ window.TC_I18N = {
     f25: '<b>Live-Durchsage</b>Dein Guide spricht ins Handy, und die Gruppe hört live mit eigenen Kopfhörern, Bluetooth oder Handylautsprecher zu – ganz ohne Führungsanlage. Es läuft auch bei gesperrtem Bildschirm. Tippe oben auf das Kopfhörer-Symbol zum Zuhören. Auf Wunsch nur für eine Untergruppe. Gratis, und nichts wird aufgenommen.',
     f26: '<b>AIYA-Dolmetscher<em class="new">Neu</em></b>Sprich direkt mit Verkaufspersonal oder Fahrern, jeder in seiner Sprache. Leg das Handy flach hin, die andere Hälfte ist für dein Gegenüber gedreht; tippe aufs Mikro, sprich, und die Übersetzung wird vorgelesen. Der Gratis-Modus erkennt und übersetzt auf deinem Handy; mit Premium-KI sprecht ihr einfach beide, in etwa 60 Sprachen. Nichts wird aufgenommen oder gespeichert.',
     f27: '<b>18 Sprachen<em class="new">Neu</em></b>App, Hilfe und Benachrichtigungen gibt es in 18 Sprachen: traditionelles Chinesisch, vereinfachtes Chinesisch, Englisch, Japanisch, Koreanisch, Malaiisch, Indonesisch, Vietnamesisch, Thai, Portugiesisch, Spanisch, Hindi, Französisch, Deutsch, Italienisch, Tschechisch, Polnisch und Ukrainisch. AIYA antwortet auch in deiner Sprache, und jedes Mitglied wählt seine eigene.',
+    f28: '<b>Widgets auf dem Startbildschirm<em class="new">Neu</em></b>Uhrzeit, Ort und Countdown des nächsten Treffens sowie Tagesplan und Wetter direkt auf dem Startbildschirm. Beim Treffen tippst du im Widget auf „Verstanden“ oder „Bin da“, ohne die App zu öffnen. Die Leitung hat ein Anwesenheits-Widget, und auf dem iPhone gehen sie auch auf den Sperrbildschirm und ins Kontrollzentrum.',
     who_h: 'Wer TourChip nutzt',
     who_sub: 'Jede Gruppe, die gemeinsam unterwegs ist und niemanden verlieren will.',
     who1: '<b>Reiseleitungen & Guides</b><span>Auslandsreisen, Touren vor Ort, Tagesausflüge</span>',
@@ -1390,6 +1463,11 @@ window.TC_I18N = {
     foot_delete: 'Deine Daten löschen',
     foot_child: 'Kinderschutz',
     foot_contact: 'Kontakt',
+    foot_apps: 'Unsere Apps',
+    app_mood: 'Mood Whisper',
+    app_onerule: 'OneRule AI',
+    app_ailive: 'Ailive',
+    app_tour: 'TourChip',
     foot_copy: '© 2026 Softchip · TourChip'
   },
   it: {
@@ -1458,6 +1536,7 @@ window.TC_I18N = {
     f25: '<b>Diretta</b>La guida parla nel telefono e il gruppo ascolta in diretta con i propri auricolari, Bluetooth o altoparlante, al posto delle radioguide. Continua anche a schermo bloccato. Tocca l\'icona delle cuffie in alto per ascoltare. Puoi parlare anche a un solo sottogruppo. Gratis, e non viene registrato nulla.',
     f26: '<b>Interprete AIYA<em class="new">Novità</em></b>Parla faccia a faccia con commessi o autisti, ognuno nella propria lingua. Appoggia il telefono in piano e l\'altra metà si capovolge per loro; tocca il microfono, parla e la traduzione viene letta ad alta voce. La modalità gratuita riconosce e traduce sul telefono; con l\'IA Premium parlate e basta, in circa 60 lingue. Non viene registrato né conservato nulla.',
     f27: '<b>18 lingue<em class="new">Novità</em></b>App, guida e notifiche sono disponibili in 18 lingue: cinese tradizionale, cinese semplificato, inglese, giapponese, coreano, malese, indonesiano, vietnamita, thailandese, portoghese, spagnolo, hindi, francese, tedesco, italiano, ceco, polacco e ucraino. Anche AIYA risponde nella tua lingua, e ogni partecipante sceglie la propria.',
+    f28: '<b>Widget della schermata Home<em class="new">Novità</em></b>Ora, luogo e conto alla rovescia del prossimo ritrovo, più programma e meteo di oggi, direttamente nella schermata Home. Durante un ritrovo tocca "Ricevuto" o "Ci sono" sul widget senza aprire l\'app. I capigruppo hanno un widget dell\'appello e su iPhone puoi metterli anche nella schermata di blocco e nel Centro di Controllo.',
     who_h: 'Chi usa TourChip',
     who_sub: 'Qualsiasi gruppo che parte insieme e non vuole perdere nessuno.',
     who1: '<b>Capigruppo e guide</b><span>Tour all\'estero, tour locali, gite di un giorno</span>',
@@ -1515,6 +1594,11 @@ window.TC_I18N = {
     foot_delete: 'Elimina i tuoi dati',
     foot_child: 'Sicurezza dei minori',
     foot_contact: 'Contattaci',
+    foot_apps: 'Le nostre app',
+    app_mood: 'Mood Whisper',
+    app_onerule: 'OneRule AI',
+    app_ailive: 'Ailive',
+    app_tour: 'TourChip',
     foot_copy: '© 2026 Softchip · TourChip'
   },
   cs: {
@@ -1583,6 +1667,7 @@ window.TC_I18N = {
     f25: '<b>Živý výklad</b>Průvodce mluví do telefonu a skupina živě poslouchá ve vlastních sluchátkách, přes Bluetooth nebo reproduktor telefonu, místo průvodcovských souprav. Hraje i při zamčené obrazovce. K poslechu klepněte nahoře na ikonu sluchátek. Mluvit můžete i jen k jedné podskupině. Zdarma a nic se nenahrává.',
     f26: '<b>Tlumočník AIYA<em class="new">Novinka</em></b>Mluvte tváří v tvář s prodavači nebo řidiči, každý ve svém jazyce. Položte telefon naplocho a druhá polovina se jim otočí; klepněte na mikrofon, mluvte a překlad se přečte nahlas. Bezplatný režim rozpoznává a překládá v telefonu; s Prémiovou AI oba prostě mluvíte, asi v 60 jazycích. Nic se nenahrává ani neukládá.',
     f27: '<b>18 jazyků<em class="new">Novinka</em></b>Aplikace, nápověda i oznámení jsou v 18 jazycích: tradiční čínština, zjednodušená čínština, angličtina, japonština, korejština, malajština, indonéština, vietnamština, thajština, portugalština, španělština, hindština, francouzština, němčina, italština, čeština, polština a ukrajinština. AIYA odpovídá také ve vašem jazyce a každý účastník si volí svůj vlastní.',
+    f28: '<b>Widgety na ploše<em class="new">Novinka</em></b>Čas, místo a odpočet dalšího srazu i dnešní plán a počasí přímo na ploše. Při srazu klepněte ve widgetu na „Rozumím“ nebo „Jsem tady“, aniž byste otevírali aplikaci. Vedoucí mají widget kontroly a na iPhonu je můžete dát i na zamčenou obrazovku a do Ovládacího centra.',
     who_h: 'Kdo používá TourChip',
     who_sub: 'Každá skupina, která vyráží společně a nechce nikoho ztratit.',
     who1: '<b>Vedoucí zájezdů a průvodci</b><span>Zájezdy do zahraničí, tuzemské zájezdy, jednodenní výlety</span>',
@@ -1640,6 +1725,11 @@ window.TC_I18N = {
     foot_delete: 'Smazání dat',
     foot_child: 'Bezpečnost dětí',
     foot_contact: 'Kontaktujte nás',
+    foot_apps: 'Naše aplikace',
+    app_mood: 'Mood Whisper',
+    app_onerule: 'OneRule AI',
+    app_ailive: 'Ailive',
+    app_tour: 'TourChip',
     foot_copy: '© 2026 Softchip · TourChip'
   },
   pl: {
@@ -1708,6 +1798,7 @@ window.TC_I18N = {
     f25: '<b>Transmisja na żywo</b>Przewodnik mówi do telefonu, a grupa słucha na żywo przez własne słuchawki, Bluetooth lub głośnik telefonu – zamiast zestawów do oprowadzania. Dźwięk gra też przy zablokowanym ekranie. Dotknij ikony słuchawek u góry, żeby słuchać. Możesz mówić tylko do jednej podgrupy. Za darmo i bez nagrywania.',
     f26: '<b>Tłumacz AIYA<em class="new">Nowość</em></b>Rozmawiaj twarzą w twarz z personelem sklepu czy kierowcą, każdy w swoim języku. Połóż telefon płasko, a druga połowa obróci się do rozmówcy; naciśnij mikrofon, mów, a tłumaczenie zostanie odczytane na głos. Tryb darmowy rozpoznaje i tłumaczy na telefonie; z AI Premium oboje po prostu mówicie, w ok. 60 językach. Nic nie jest nagrywane ani przechowywane.',
     f27: '<b>18 języków<em class="new">Nowość</em></b>Aplikacja, pomoc i powiadomienia są dostępne w 18 językach: chiński tradycyjny, chiński uproszczony, angielski, japoński, koreański, malajski, indonezyjski, wietnamski, tajski, portugalski, hiszpański, hindi, francuski, niemiecki, włoski, czeski, polski i ukraiński. AIYA też odpowiada w Twoim języku, a każdy uczestnik wybiera własny.',
+    f28: '<b>Widżety na ekranie głównym<em class="new">Nowość</em></b>Godzina, miejsce i odliczanie do następnej zbiórki oraz plan i pogoda na dziś prosto na ekranie głównym. Podczas zbiórki dotknij w widżecie „Jasne” albo „Jestem” bez otwierania aplikacji. Prowadzący mają widżet obecności, a na iPhonie można je dodać też do ekranu blokady i centrum sterowania.',
     who_h: 'Kto korzysta z TourChip',
     who_sub: 'Każda grupa, która wyrusza razem i nie chce nikogo zgubić.',
     who1: '<b>Piloci i przewodnicy</b><span>Wycieczki zagraniczne, krajowe, jednodniowe</span>',
@@ -1765,6 +1856,11 @@ window.TC_I18N = {
     foot_delete: 'Usuwanie danych',
     foot_child: 'Bezpieczeństwo dzieci',
     foot_contact: 'Kontakt',
+    foot_apps: 'Nasze aplikacje',
+    app_mood: 'Mood Whisper',
+    app_onerule: 'OneRule AI',
+    app_ailive: 'Ailive',
+    app_tour: 'TourChip',
     foot_copy: '© 2026 Softchip · TourChip'
   },
   uk: {
@@ -1833,6 +1929,7 @@ window.TC_I18N = {
     f25: '<b>Живий ефір</b>Гід говорить у телефон, а група слухає наживо у своїх навушниках, через Bluetooth чи динамік телефону — замість радіогідів. Звук грає й на заблокованому екрані. Натисніть значок навушників угорі, щоб слухати. За бажанням можна говорити для однієї підгрупи. Безкоштовно, нічого не записується.',
     f26: '<b>Перекладач AIYA<em class="new">Нове</em></b>Говоріть віч-на-віч із продавцями чи водіями, кожен своєю мовою. Покладіть телефон, і друга половина перевернеться для співрозмовника; натисніть мікрофон, говоріть — і переклад прозвучить уголос. Безкоштовний режим розпізнає й перекладає на телефоні; з Преміум ШІ ви обоє просто говорите, близько 60 мовами. Нічого не записується й не зберігається.',
     f27: '<b>18 мов<em class="new">Нове</em></b>Застосунок, довідка й сповіщення доступні 18 мовами: традиційна китайська, спрощена китайська, англійська, японська, корейська, малайська, індонезійська, вʼєтнамська, тайська, португальська, іспанська, гінді, французька, німецька, італійська, чеська, польська та українська. AIYA теж відповідає вашою мовою, а кожен учасник обирає свою.',
+    f28: '<b>Віджети на головному екрані<em class="new">Нове</em></b>Час, місце й зворотний відлік до наступного збору, а також план і погода на сьогодні просто на головному екрані. Під час збору натисніть у віджеті «Зрозуміло» або «Я на місці», не відкриваючи застосунок. Керівники мають віджет переклички, а на iPhone їх можна додати й на екран блокування та в Пункт керування.',
     who_h: 'Хто користується TourChip',
     who_sub: 'Будь-яка група, що вирушає разом і не хоче нікого загубити.',
     who1: '<b>Керівники груп і гіди</b><span>Закордонні тури, місцеві тури, одноденні поїздки</span>',
@@ -1890,6 +1987,11 @@ window.TC_I18N = {
     foot_delete: 'Видалення даних',
     foot_child: 'Безпека дітей',
     foot_contact: 'Зв\'язатися з нами',
+    foot_apps: 'Наші застосунки',
+    app_mood: 'Mood Whisper',
+    app_onerule: 'OneRule AI',
+    app_ailive: 'Ailive',
+    app_tour: 'TourChip',
     foot_copy: '© 2026 Softchip · TourChip'
   }
 };
