@@ -2624,6 +2624,30 @@
 "en": "In a crowd, tap \"Raise flag\". Your screen flashes in the group color with your number, so hold it up for your leader."
 },
 {
+"zh": "用 ChatGPT 排行程開團",
+"en": "Plan in ChatGPT, start the group here"
+},
+{
+"zh": "在 ChatGPT 排好行程後說「用旅行團開團」，ChatGPT 會把團名、日期、分組、集合點和每日資訊整理成開團草稿，顯示一張團卡和 QR code。",
+"en": "Plan your trip in ChatGPT, then say \"Start this group in TourChip\". ChatGPT turns the name, dates, sub-groups, meetups and daily notes into a group draft and shows a group card with a QR code."
+},
+{
+"zh": "用手機掃團卡的 QR code 或打開連結，旅行團會帶入草稿，確認後按開團就好；還沒裝 App 的人，裝好第一次打開會自動帶入。",
+"en": "Scan the QR code on the card or open the link on your phone. TourChip fills in the draft; check it and start the group. Without the app, the draft is filled in the first time you open it after installing."
+},
+{
+"zh": "目前是試用：到 chatgpt.com/plugins 按「＋」新增自訂 MCP 伺服器，網址填 https://asia-southeast1-mood-whisper-f7de9.cloudfunctions.net/tourMcp/mcp ，驗證選「無」，之後在新對話打 @ 選旅行團。",
+"en": "This is a trial: go to chatgpt.com/plugins, tap \"+\" to add a custom MCP server, enter https://asia-southeast1-mood-whisper-f7de9.cloudfunctions.net/tourMcp/mcp and choose no authentication. Then type @ in a new chat and pick TourChip."
+},
+{
+"zh": "ChatGPT 只收行程，不收團員名單、電話、護照或分房表，這些請在 App 裡用艾婭匯入。草稿 7 天後失效，同一份草稿只能開一次團。",
+"en": "ChatGPT takes only the itinerary, never member lists, phone numbers, passports or rooming lists; import those in the app with AIYA. A draft expires after 7 days and can start only one group."
+},
+{
+"zh": "免費 3 天：超過 3 天的草稿開團後，第 4 天以後的集合點會先存著，買了天數券就生效。",
+"en": "Free for 3 days: if the draft is longer, meetups from day 4 on are saved and take effect once you buy a day pass."
+},
+{
 "zh": "主畫面小工具",
 "en": "Home screen widgets"
 },

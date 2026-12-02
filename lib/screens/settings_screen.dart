@@ -444,6 +444,13 @@ class HelpScreen extends StatelessWidget {
           tx('兩指縮放地圖；看別的地方後按「回到我的位置」回來。', 'Pinch to zoom. After looking elsewhere, tap "Back to me".'),
           tx('人多找不到人時按「舉起團旗」，整個螢幕變成團色閃爍並顯示你的團號，舉起手機讓領隊看到。', 'In a crowd, tap "Raise flag". Your screen flashes in the group color with your number, so hold it up for your leader.'),
         ]),
+        block(Icons.forum_outlined, tx('用 ChatGPT 排行程開團', 'Plan in ChatGPT, start the group here'), [
+          tx('在 ChatGPT 排好行程後說「用旅行團開團」，ChatGPT 會把團名、日期、分組、集合點和每日資訊整理成開團草稿，顯示一張團卡和 QR code。', 'Plan your trip in ChatGPT, then say "Start this group in TourChip". ChatGPT turns the name, dates, sub-groups, meetups and daily notes into a group draft and shows a group card with a QR code.'),
+          tx('用手機掃團卡的 QR code 或打開連結，旅行團會帶入草稿，確認後按開團就好；還沒裝 App 的人，裝好第一次打開會自動帶入。', 'Scan the QR code on the card or open the link on your phone. TourChip fills in the draft; check it and start the group. Without the app, the draft is filled in the first time you open it after installing.'),
+          tx('目前是試用：到 chatgpt.com/plugins 按「＋」新增自訂 MCP 伺服器，網址填 https://asia-southeast1-mood-whisper-f7de9.cloudfunctions.net/tourMcp/mcp ，驗證選「無」，之後在新對話打 @ 選旅行團。', 'This is a trial: go to chatgpt.com/plugins, tap "+" to add a custom MCP server, enter https://asia-southeast1-mood-whisper-f7de9.cloudfunctions.net/tourMcp/mcp and choose no authentication. Then type @ in a new chat and pick TourChip.'),
+          tx('ChatGPT 只收行程，不收團員名單、電話、護照或分房表，這些請在 App 裡用艾婭匯入。草稿 7 天後失效，同一份草稿只能開一次團。', 'ChatGPT takes only the itinerary, never member lists, phone numbers, passports or rooming lists; import those in the app with AIYA. A draft expires after 7 days and can start only one group.'),
+          tx('免費 3 天：超過 3 天的草稿開團後，第 4 天以後的集合點會先存著，買了天數券就生效。', 'Free for 3 days: if the draft is longer, meetups from day 4 on are saved and take effect once you buy a day pass.'),
+        ]),
         block(Icons.widgets_outlined, tx('主畫面小工具', 'Home screen widgets'), [
           tx('長按手機主畫面，選「小工具」後找旅行團，有三種：下一個集合（時間、地點、倒數）、今天行程（今天的集合點、天氣、新公告），以及給團主和共同團主看的點名狀態。', 'Touch and hold your home screen, choose Widgets and find TourChip. There are three: Next meeting (time, place and countdown), Today\'s plan (today\'s meetups, weather and new notices) and Roll call status for leaders and co-leaders.'),
           tx('有集合時，團員可以直接在主畫面的小工具按「收到」，到了按「我到了」，不用打開 App；點小工具其他地方會打開 App 對應的畫面。', 'During a meetup, members can tap "Got it" right on the home screen widget, and "I\'m here" when they arrive, without opening the app. Tap anywhere else on the widget to open that screen in the app.'),
