@@ -513,6 +513,11 @@
     // 截圖：每種語言用自己語言的 App 畫面（img/shots/<語言>），沒有的語言用英文
     var shots = document.querySelectorAll('img[data-shot]');
     for (var m = 0; m < shots.length; m++) shots[m].src = '/img/shots/' + shotDir(lang) + '/' + shots[m].getAttribute('data-shot') + '.webp?v=20261116';
+    // 示範影片：繁中、簡中用中文版，日文用日文版，其他語言用英文版
+    var dv = document.querySelectorAll('video[data-demo]'), vl = /^zh/.test(lang) ? 'zh' : (lang === 'ja' ? 'ja' : 'en');
+    for (var q = 0; q < dv.length; q++) if (dv[q]._vl !== vl) {
+      dv[q]._vl = vl; dv[q].poster = '/img/demo/chatgpt-' + vl + '.jpg?v=20261203'; dv[q].src = '/demo/chatgpt-' + vl + '.mp4?v=20261203';
+    }
     var t = document.querySelector('[data-title]');
     if (window._zhTitle == null) window._zhTitle = document.title;
     if (t) { var tk = t.getAttribute('data-title'); document.title = d[tk] || (lang !== 'zh-Hant' && T.en[tk]) || window._zhTitle; }
