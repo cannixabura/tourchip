@@ -8,7 +8,7 @@
 - 描述不提價格、免費、訂閱、試用、升級；不用「官方」「最好」
 
 用法：python3 store/openai/build_plugin.py [--demo URL]
-送審用：--demo https://tourchip.web.app/review/openai-demo.mp4（官網不公開路徑，noindex）
+送審用：預設用官網的英文示範影片 https://tourchip.web.app/demo/chatgpt-en.mp4
 輸出：store/openai/tourchip/（plugin.json、mcp.json、assets/）與 store/openai/tourchip.zip
 """
 import json
@@ -23,7 +23,7 @@ ZIP = PKG + '.zip'
 SITE = 'https://tourchip.web.app'
 MCP_URL = SITE + '/mcp'
 VERSION = '1.0.0'
-DEMO = SITE + '/review/openai-demo.mp4'
+DEMO = SITE + '/demo/chatgpt-en.mp4'
 
 # OpenAI 支援的國家與地區（developers.openai.com/api/docs/supported-countries；與 THE ONE 2026-11-30 取得的清單相同）
 OPENAI = ('AL,DZ,AF,AX,AD,AO,AG,AR,AM,AW,AU,AT,AZ,BS,BH,BD,BB,BE,BZ,BM,BJ,BT,BO,BA,BW,BR,BN,BG,BF,BI,CV,KH,CM,CA,KY,CF,TD,CL,CO,KM,CG,CD,'

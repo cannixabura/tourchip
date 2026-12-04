@@ -1,6 +1,6 @@
 # 旅行團 TourChip：OpenAI plugin 目錄送審資料
 
-> 狀態：2026-12-04 準備中（還沒上傳、還沒送審）。照 THE ONE 公告欄的做法（2026-12-01 送、12-02 因開發者名稱退回、12-03 核准上架）。
+> 狀態：2026-12-05 tourMcp（lbs_dating_app cca1b46）與官網（`/mcp` 轉址、隱私權、首頁）已部署，`https://tourchip.web.app/mcp` 的 tools/list 正常；還沒上傳 ZIP、還沒送審。照 THE ONE 公告欄的做法（2026-12-01 送、12-02 因開發者名稱退回、12-03 核准上架）。
 > 產生套件：`python3 store/openai/build_plugin.py` → `store/openai/tourchip/`（plugin.json、mcp.json、assets/）與 `store/openai/tourchip.zip`
 > 已用 agent-plugins 1.0.0 的 JSON schema 檢查：plugin.json 沒有錯誤；mcp.json 只有 `extensions["com.openai"].auth` 不在 schema 裡，但 OpenAI 上傳時一定要有，THE ONE 也是這樣送並核准。
 
@@ -22,7 +22,7 @@
 | 商業行為 | 無（`commerce: false`；外掛不賣任何東西） |
 | 圖示 | App 圖示：logo 512×512、composerIcon 256×256 |
 | 供應國家 | 188 地：OpenAI 支援的地區，排除中國大陸、香港、澳門、俄羅斯、白俄羅斯，以及表單不收的 20 個屬地代碼 |
-| 示範影片 | https://tourchip.web.app/review/openai-demo.mp4（官網不公開路徑：noindex，robots.txt 排除 `/review/`） |
+| 示範影片 | https://tourchip.web.app/demo/chatgpt-en.mp4（官網既有的英文示範影片，65 秒：ChatGPT 排行程 → 團卡 → iPhone 掃碼開團；`/review/` 路徑沒有檔案，不要填） |
 | 版本說明 | First version: turn an itinerary into a TourChip group draft card … |
 
 上架文字已檢查：不提價格、免費、訂閱、試用、升級，不用「官方」「最好」。打包程式碰到這些字眼會直接停下來。
@@ -65,7 +65,7 @@
 
 ## 需要使用者做的事
 
-1. 同意部署：`tourMcp`（上面兩個伺服器 commit）與官網（`/mcp` 轉址、隱私權、首頁）。
+1. ~~同意部署 tourMcp 與官網~~：2026-12-05 已部署。
 2. 登入 https://platform.openai.com → Plugins → 新增 → 上傳 `store/openai/tourchip.zip`。
 3. 入口網站給網域驗證碼 → 我放到 `hosting/.well-known/openai-apps-challenge`、部署官網（部署前會再問）→ 按驗證 → 連接 MCP（驗證選「無」）→ 等工具掃描通過。
 4. 送出前最後確認；6 項聲明由使用者自己看過後勾選。
