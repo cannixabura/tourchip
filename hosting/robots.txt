@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /g/
 Disallow: /v/
+Disallow: /review/
 
 Sitemap: https://tourchip.web.app/sitemap.xml

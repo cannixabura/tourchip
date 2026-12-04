@@ -23,6 +23,13 @@
       {
         "source": "/d/**",
         "destination": "/d.html"
+      },
+      {
+        "source": "/mcp",
+        "function": {
+          "functionId": "tourMcp",
+          "region": "asia-southeast1"
+        }
       }
     ],
     "headers": [
@@ -32,6 +39,24 @@
           {
             "key": "Content-Type",
             "value": "application/json"
+          }
+        ]
+      },
+      {
+        "source": "/review/**",
+        "headers": [
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow"
+          }
+        ]
+      },
+      {
+        "source": "/.well-known/openai-apps-challenge",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "text/plain; charset=utf-8"
           }
         ]
       }
