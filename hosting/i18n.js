@@ -518,6 +518,9 @@
     for (var q = 0; q < dv.length; q++) if (dv[q]._vl !== vl) {
       dv[q]._vl = vl; dv[q].poster = '/img/demo/chatgpt-' + vl + '.jpg?v=20261203'; dv[q].src = '/demo/chatgpt-' + vl + '.mp4?v=20261203';
     }
+    // 只有中文影片的區塊：繁中、簡中才顯示
+    var zo = document.querySelectorAll('[data-zh-only]');
+    for (var z = 0; z < zo.length; z++) zo[z].hidden = !/^zh/.test(lang);
     var t = document.querySelector('[data-title]');
     if (window._zhTitle == null) window._zhTitle = document.title;
     if (t) { var tk = t.getAttribute('data-title'); document.title = d[tk] || (lang !== 'zh-Hant' && T.en[tk]) || window._zhTitle; }

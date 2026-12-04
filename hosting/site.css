@@ -90,6 +90,12 @@ h2 { margin: 0 0 10px; font-size: clamp(24px, 4.2vw, 32px); letter-spacing: 1.5p
 .shot img { display: block; width: 100%; height: auto; aspect-ratio: 600 / 1304; object-fit: cover; object-position: top; border-radius: 22px; border: 1px solid var(--glass-line); background: var(--night-800); }
 .shot figcaption { margin-top: 12px; color: var(--ink-muted); font-size: 14px; line-height: 1.7; }
 .demo video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 18px; border: 1px solid var(--glass-line); background: var(--night-800); }
+.demos { display: grid; gap: 20px; grid-template-columns: 1fr; }
+.demos figure { margin: 0; }
+.demos video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; border: 1px solid var(--glass-line); background: var(--night-800); }
+.demos figcaption { margin-top: 10px; color: var(--ink); font-size: 15px; font-weight: 500; }
+@media (min-width: 760px) { .demos { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .demos { grid-template-columns: repeat(3, 1fr); } }
 .shot figcaption b { display: block; color: var(--ink); font-weight: 500; font-size: 16px; margin-bottom: 2px; }
 
 .cards { display: grid; grid-template-columns: 1fr; gap: 12px; }
