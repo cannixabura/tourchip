@@ -518,6 +518,12 @@
     for (var q = 0; q < dv.length; q++) if (dv[q]._vl !== vl) {
       dv[q]._vl = vl; dv[q].poster = '/img/demo/chatgpt-' + vl + '.jpg?v=20261203'; dv[q].src = '/demo/chatgpt-' + vl + '.mp4?v=20261203';
     }
+    // 功能影片：中文、日、英、韓、西、法各用自己的版本，其他語言用英文版
+    var fv = document.querySelectorAll('video[data-fv]'), fl = /^zh/.test(lang) ? '' : (/^(ja|ko|es|fr)$/.test(lang) ? lang + '/' : 'en/');
+    for (var w = 0; w < fv.length; w++) if (fv[w]._fl !== fl) {
+      var nm = fv[w]._nm || (fv[w]._nm = fv[w].getAttribute('src').replace(/^.*\/(\w+)\.mp4.*$/, '$1'));
+      fv[w]._fl = fl; fv[w].poster = '/img/demo/features/' + fl + nm + '.jpg?v=20261205'; fv[w].src = '/demo/features/' + fl + nm + '.mp4?v=20261205';
+    }
     // 只有中文影片的區塊：繁中、簡中才顯示
     var zo = document.querySelectorAll('[data-zh-only]');
     for (var z = 0; z < zo.length; z++) zo[z].hidden = !/^zh/.test(lang);
