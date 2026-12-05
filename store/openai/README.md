@@ -47,7 +47,7 @@
 **建議：不做 OAuth，用「無驗證」送審。**
 
 - OpenAI 文件（plugins/build/auth）原文是「anything that exposes customer-specific data or write actions **should** authenticate users」：是「應該」，不是「必須」。準則和送審頁都沒有寫「沒有驗證就只能唯讀」；準則 1.4 要求測試帳號只針對有驗證的伺服器。
-- 我們的寫入只是在自己的伺服器存一份**匿名草稿**：不碰任何人的帳號、不含個人資料（伺服器會擋）、7 天自動刪除、不能刪除或覆蓋別人已開的團（已開團的草稿不能改）、每個 ChatGPT 使用者每小時最多 20 份。annotations 照實標：create／update 是 `readOnlyHint: false`、`destructiveHint: false`、`openWorldHint: false`。
+- 我們的寫入只是在自己的伺服器存一份**匿名草稿**：不碰任何人的帳號、不含個人資料（伺服器會擋）、7 天自動刪除、不能刪除或覆蓋別人已開的團（已開團的草稿不能改）、每個 ChatGPT 使用者每小時最多 20 份。annotations 照實標：create／update 是 `readOnlyHint: false`、`openWorldHint: false`；create 是 `destructiveHint: false`，update 會覆蓋整份草稿，所以是 `destructiveHint: true`（OpenAI 掃描要求，lbs_dating_app b11afce）。
 - 旅行團本來就沒有帳號（Firebase 匿名登入），要做 OAuth 得先替 App 做一套帳號系統，工程很大，也違反「不需要帳號」的產品決定。
 - 風險：審查人員可能要求寫入動作要驗證而退件。退件的話再評估：例如把 create／update 改成只回傳團卡、不存伺服器（草稿資料塞進連結裡），就變成唯讀。
 
