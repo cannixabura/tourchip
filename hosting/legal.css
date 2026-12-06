@@ -18,3 +18,7 @@ ul, ol { padding-left: 1.3em; }
 .box > :last-child { margin-bottom: 0; }
 .legal-foot { margin-top: 48px; padding-top: 20px; border-top: 1px solid #2a2f66; font-size: 13px; color: #8c89b0; line-height: 2.2; }
 .legal-foot a { color: #b9b6d6; text-decoration: none; margin-right: 16px; white-space: nowrap; }
+/* 各語言段落的跳轉列 */
+.langs{font-size:13px;line-height:2;color:#8c89b0;margin:0 0 16px}
+.langs a{white-space:nowrap}
+section[lang]{scroll-margin-top:12px}

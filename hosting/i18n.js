@@ -459,7 +459,7 @@
   var X = window.TC_I18N || {};
   for (var L in X) { if (!T[L]) T[L] = {}; for (var k in X[L]) T[L][k] = X[L][k]; }
 
-  var SHOT_DIRS = { 'zh-Hant': 'zh', 'zh-Hans': 'zh-Hans', en: 'en', ja: 'ja', ko: 'ko', ms: 'ms', id: 'id', vi: 'vi', th: 'th', pt: 'pt', es: 'es', hi: 'hi' };
+  var SHOT_DIRS = { 'zh-Hant': 'zh', 'zh-Hans': 'zh-Hans', en: 'en', ja: 'ja', ko: 'ko', ms: 'ms', id: 'id', vi: 'vi', th: 'th', pt: 'pt', es: 'es', hi: 'hi', fr: 'fr', de: 'de', it: 'it', cs: 'cs', pl: 'pl', uk: 'uk' };
   function shotDir(lang) { return SHOT_DIRS[lang] || 'en'; }
   var NAMES = { 'zh-Hant': '繁體中文', 'zh-Hans': '简体中文', en: 'English', ja: '日本語', ko: '한국어', ms: 'Bahasa Melayu', id: 'Bahasa Indonesia', vi: 'Tiếng Việt', th: 'ไทย', pt: 'Português', es: 'Español', hi: 'हिन्दी', fr: 'Français', de: 'Deutsch', it: 'Italiano', cs: 'Čeština', pl: 'Polski', uk: 'Українська' };
 

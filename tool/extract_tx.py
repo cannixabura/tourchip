@@ -57,4 +57,7 @@ for f in sorted(pathlib.Path('lib').rglob('*.dart')):
             pairs[unescape(zh)] = unescape(en)
         except Exception as e:
             print('skip', f, s[m.start():m.start()+60].replace('\n',' '), e, file=sys.stderr)
+# 時區清單的城市名稱（zones.dart 的 commonZones：('Area/City', '中文', 'English')，顯示時用 tx(中文, English)）
+for m in re.finditer(r"\('[A-Za-z_/]+', '([^']+)', '([^']+)'\)", pathlib.Path('lib/tour/zones.dart').read_text(encoding='utf-8')):
+    pairs[m.group(1)] = m.group(2)
 json.dump([{'zh': k, 'en': v} for k, v in pairs.items()], sys.stdout, ensure_ascii=False, indent=0)

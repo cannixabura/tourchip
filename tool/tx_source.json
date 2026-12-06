@@ -3726,5 +3726,125 @@
 {
 "zh": "翻譯",
 "en": "Translate"
+},
+{
+"zh": "台北",
+"en": "Taipei"
+},
+{
+"zh": "東京・京都・大阪",
+"en": "Tokyo / Kyoto / Osaka"
+},
+{
+"zh": "首爾・釜山",
+"en": "Seoul / Busan"
+},
+{
+"zh": "上海・北京",
+"en": "Shanghai / Beijing"
+},
+{
+"zh": "香港・澳門",
+"en": "Hong Kong / Macau"
+},
+{
+"zh": "曼谷・清邁",
+"en": "Bangkok / Chiang Mai"
+},
+{
+"zh": "胡志明市・河內",
+"en": "Ho Chi Minh / Hanoi"
+},
+{
+"zh": "吉隆坡",
+"en": "Kuala Lumpur"
+},
+{
+"zh": "馬尼拉・宿霧",
+"en": "Manila / Cebu"
+},
+{
+"zh": "雅加達",
+"en": "Jakarta"
+},
+{
+"zh": "峇里島",
+"en": "Bali"
+},
+{
+"zh": "杜拜",
+"en": "Dubai"
+},
+{
+"zh": "伊斯坦堡",
+"en": "Istanbul"
+},
+{
+"zh": "倫敦",
+"en": "London"
+},
+{
+"zh": "巴黎",
+"en": "Paris"
+},
+{
+"zh": "羅馬・米蘭",
+"en": "Rome / Milan"
+},
+{
+"zh": "蘇黎世",
+"en": "Zurich"
+},
+{
+"zh": "雪梨・墨爾本",
+"en": "Sydney / Melbourne"
+},
+{
+"zh": "奧克蘭",
+"en": "Auckland"
+},
+{
+"zh": "夏威夷",
+"en": "Hawaii"
+},
+{
+"zh": "洛杉磯・舊金山",
+"en": "Los Angeles / San Francisco"
+},
+{
+"zh": "溫哥華",
+"en": "Vancouver"
+},
+{
+"zh": "紐約",
+"en": "New York"
+},
+{
+"zh": "德里・孟買",
+"en": "Delhi / Mumbai"
+},
+{
+"zh": "馬德里・巴塞隆納",
+"en": "Madrid / Barcelona"
+},
+{
+"zh": "里斯本",
+"en": "Lisbon"
+},
+{
+"zh": "墨西哥城",
+"en": "Mexico City"
+},
+{
+"zh": "波哥大・利馬",
+"en": "Bogotá / Lima"
+},
+{
+"zh": "聖保羅・里約",
+"en": "São Paulo / Rio"
+},
+{
+"zh": "布宜諾斯艾利斯",
+"en": "Buenos Aires"
 }
 ]

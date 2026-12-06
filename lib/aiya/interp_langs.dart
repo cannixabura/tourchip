@@ -1,6 +1,7 @@
 import '../l10n.dart';
 import '../screens/help_card.dart' show localLangFor;
 import '../translate.dart' show ChineseConverter;
+import 'interp_lang_names.dart';
 
 /// 口譯可以選的語言（約 60 種）：OpenAI 高品質 AI 都能翻；免費模式依手機實際支援（語音辨識、翻譯、朗讀）判斷。
 /// 伺服器 geo-service/aiya.js 的 INTERPRET_LANGS 要和這裡的代碼一致。
@@ -23,7 +24,7 @@ class InterpLang {
   String get localName => switch (lang) {
         'zh-Hant' => zh,
         'zh-Hans' => ChineseConverter.toSimplified(zh),
-        _ => en,
+        final l => interpLangNames[l]?[code] ?? en,
       };
 }
 
