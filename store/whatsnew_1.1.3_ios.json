@@ -1,0 +1,21 @@
+{
+  "_note": "iOS 1.1.3 (25) 新功能說明",
+  "zh-Hant": "更多語言翻譯\n- 選時區的城市名稱、口譯的語言名稱都改用你的語言顯示\n- 其他小修正",
+  "zh-Hans": "更多语言翻译\n- 选时区的城市名称、口译的语言名称都改用你的语言显示\n- 其他小修正",
+  "en": "More translations\n- City names in the time zone picker and language names in the interpreter now appear in your language\n- Other small fixes",
+  "ja": "翻訳を拡充\n- タイムゾーン選択の都市名と通訳の言語名があなたの言語で表示されるようになりました\n- その他の細かな修正",
+  "ko": "번역 확대\n- 시간대 선택의 도시 이름과 통역의 언어 이름이 사용자의 언어로 표시됩니다\n- 기타 작은 수정",
+  "ms": "Lebih banyak terjemahan\n- Nama bandar dalam pemilih zon waktu dan nama bahasa dalam jurubahasa kini dipaparkan dalam bahasa anda\n- Pembaikan kecil lain",
+  "id": "Terjemahan lebih lengkap\n- Nama kota di pemilih zona waktu dan nama bahasa di penerjemah kini tampil dalam bahasa Anda\n- Perbaikan kecil lainnya",
+  "vi": "Thêm bản dịch\n- Tên thành phố khi chọn múi giờ và tên ngôn ngữ trong phiên dịch giờ hiển thị bằng ngôn ngữ của bạn\n- Các sửa lỗi nhỏ khác",
+  "th": "เพิ่มคำแปล\n- ชื่อเมืองในตัวเลือกเขตเวลาและชื่อภาษาในล่ามแสดงเป็นภาษาของคุณแล้ว\n- แก้ไขเล็กน้อยอื่นๆ",
+  "pt": "Mais traduções\n- Os nomes das cidades no seletor de fuso horário e os nomes dos idiomas no intérprete agora aparecem no seu idioma\n- Outras pequenas correções",
+  "es": "Más traducciones\n- Los nombres de ciudades del selector de zona horaria y los nombres de idiomas del intérprete ahora aparecen en tu idioma\n- Otras pequeñas correcciones",
+  "hi": "और अनुवाद\n- समय क्षेत्र चुनने में शहरों के नाम और दुभाषिया में भाषाओं के नाम अब आपकी भाषा में दिखते हैं\n- अन्य छोटे सुधार",
+  "fr": "Plus de traductions\n- Les noms de villes du sélecteur de fuseau horaire et les noms de langues de l'interprète s'affichent désormais dans votre langue\n- Autres petites corrections",
+  "de": "Mehr Übersetzungen\n- Städtenamen in der Zeitzonenauswahl und Sprachnamen im Dolmetscher erscheinen jetzt in deiner Sprache\n- Weitere kleine Korrekturen",
+  "it": "Più traduzioni\n- I nomi delle città nella scelta del fuso orario e i nomi delle lingue nell'interprete ora appaiono nella tua lingua\n- Altre piccole correzioni",
+  "cs": "Více překladů\n- Názvy měst ve výběru časového pásma a názvy jazyků v tlumočníkovi se nyní zobrazují ve vašem jazyce\n- Další drobné opravy",
+  "pl": "Więcej tłumaczeń\n- Nazwy miast w wyborze strefy czasowej i nazwy języków w tłumaczu są teraz wyświetlane w Twoim języku\n- Inne drobne poprawki",
+  "uk": "Більше перекладів\n- Назви міст у виборі часового поясу та назви мов у перекладачі тепер відображаються вашою мовою\n- Інші дрібні виправлення"
+}
