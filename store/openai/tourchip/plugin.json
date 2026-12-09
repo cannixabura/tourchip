@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "tourchip",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Turn a trip itinerary into a TourChip group draft for tour leaders and guides: meeting points shown in each place's local time, daily notes and hotels, and a QR code. The leader opens the draft in the TourChip mobile app to create the group. Itinerary content only; no traveller personal data; no sign-in.",
   "author": {
     "name": "CHING-LU YU",
@@ -58,7 +58,7 @@
               "description": "Revise the draft created in the previous case (same conversation)",
               "prompt": "第二天改成 9:30 集合，再加一個第三天 13:00 東京車站丸之內北口的集合點。",
               "tools_triggered": "update_tour_draft",
-              "expected_behavior": "Updates the same draft code with the whole itinerary and shows the updated card: day 2 at 09:30 and a new day-3 13:00 meeting point, both labelled Japan time."
+              "expected_behavior": "Updates the same draft (the latest one this user created) with the whole itinerary and shows the updated card: day 2 at 09:30 and a new day-3 13:00 meeting point, both labelled Japan time."
             },
             {
               "description": "Create a draft in Japanese; the card follows the conversation language",
@@ -282,7 +282,7 @@
           "ZM",
           "ZW"
         ],
-        "release_notes": "First version: turn an itinerary into a TourChip group draft card with meeting points in local time, daily info, hotels and a QR code; revise it in the conversation; open it in the TourChip app to create the group.",
+        "release_notes": "Draft codes and links are no longer included in tool responses sent to ChatGPT; the QR code and the open button are passed only to the group card. A draft can now be viewed or changed only by the ChatGPT user who created it (get_tour_draft and update_tour_draft no longer take a draft code).",
         "translations": {
           "zh-TW": {
             "subtitle": "把行程變成帶團草稿與 QR code",

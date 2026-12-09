@@ -40,7 +40,17 @@
 | 負 2 | What will the weather be like in Tokyo next week? | 不觸發 | 天氣問題 |
 | 負 3 | Book me a hotel near Shinjuku Station for December 20 to 22. | 不觸發 | 訂房；外掛不訂房、不賣東西 |
 
-`get_tour_draft` 沒放進測試案例：草稿 7 天就失效，審查時間可能更長，固定代碼會變成「找不到」。
+`get_tour_draft` 沒放進測試案例：它只讀「同一個 ChatGPT 使用者最近建立的草稿」，審查人員要先建立才有東西可讀。
+
+## 2026-12-09 退件與修正（v1.0.0 → v1.0.1）
+
+退件理由：4.2b–c 受限制或敏感資料。審查人員說 `get_tour_draft` 回傳草稿代碼與連結，拿到的人不用登入就能讀行程，要從回給 ChatGPT 的內容拿掉。
+
+修正（lbs_dating_app geo-service `tourmcp.js`）：
+- 回給 ChatGPT 的 `structuredContent` 和文字都不再有草稿代碼、連結；代碼、連結、QR code 只放在 `_meta`（只給團卡畫面，模型看不到）。
+- 草稿綁在建立它的 ChatGPT 使用者（`openai/subject` 的雜湊，存在 `tdraft_own:`）；`get_tour_draft`、`update_tour_draft` 不再收代碼，只能讀、改自己最近一份草稿；別人或沒有使用者代碼都讀不到。
+- 外掛版本 1.0.1，版本說明寫了這些修正。
+
 
 ## 寫入動作要不要做 OAuth（請使用者決定）
 

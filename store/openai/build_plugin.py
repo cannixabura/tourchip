@@ -22,7 +22,7 @@ PKG = os.path.join(HERE, 'tourchip')
 ZIP = PKG + '.zip'
 SITE = 'https://tourchip.web.app'
 MCP_URL = SITE + '/mcp'
-VERSION = '1.0.0'
+VERSION = '1.0.1'
 DEMO = SITE + '/demo/chatgpt-en.mp4'
 
 # OpenAI 支援的國家與地區（developers.openai.com/api/docs/supported-countries；與 THE ONE 2026-11-30 取得的清單相同）
@@ -97,7 +97,7 @@ POSITIVE = [
     {'description': 'Revise the draft created in the previous case (same conversation)',
      'prompt': '第二天改成 9:30 集合，再加一個第三天 13:00 東京車站丸之內北口的集合點。',
      'tools_triggered': 'update_tour_draft',
-     'expected_behavior': 'Updates the same draft code with the whole itinerary and shows the updated card: day 2 at 09:30 and a new day-3 13:00 meeting point, both labelled Japan time.'},
+     'expected_behavior': 'Updates the same draft (the latest one this user created) with the whole itinerary and shows the updated card: day 2 at 09:30 and a new day-3 13:00 meeting point, both labelled Japan time.'},
     {'description': 'Create a draft in Japanese; the card follows the conversation language',
      'prompt': 'TourChipで京都紅葉ツアーのグループを作って。12月18日から4日間、毎朝8時に京都駅八条口に集合。1号車と2号車に分けてください。',
      'tools_triggered': 'create_tour_draft',
@@ -157,7 +157,7 @@ def plugin(demo):
                 'review': review,
                 'publication': {
                     'countries': COUNTRIES,
-                    'release_notes': 'First version: turn an itinerary into a TourChip group draft card with meeting points in local time, daily info, hotels and a QR code; revise it in the conversation; open it in the TourChip app to create the group.',
+                    'release_notes': 'Draft codes and links are no longer included in tool responses sent to ChatGPT; the QR code and the open button are passed only to the group card. A draft can now be viewed or changed only by the ChatGPT user who created it (get_tour_draft and update_tour_draft no longer take a draft code).',
                     'translations': TRANSLATIONS,
                 },
             }
