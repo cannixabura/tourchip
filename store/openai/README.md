@@ -50,6 +50,7 @@
 - 回給 ChatGPT 的 `structuredContent` 和文字都不再有草稿代碼、連結；代碼、連結、QR code 只放在 `_meta`（只給團卡畫面，模型看不到）。
 - 草稿綁在建立它的 ChatGPT 使用者（`openai/subject` 的雜湊，存在 `tdraft_own:`）；`get_tour_draft`、`update_tour_draft` 不再收代碼，只能讀、改自己最近一份草稿；別人或沒有使用者代碼都讀不到。
 - 外掛版本 1.0.1，版本說明寫了這些修正。
+- 2026-12-09 tourMcp 已部署（lbs_dating_app 4f2cc65），使用者上傳 1.0.1，狀態「In review」。
 
 
 ## 寫入動作要不要做 OAuth（請使用者決定）
